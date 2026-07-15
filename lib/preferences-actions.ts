@@ -2,8 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 
+import { getCurrentUser } from "@/lib/auth/user";
 import { db } from "@/lib/db";
-import { createClient } from "@/lib/supabase/server";
 
 /* ===========================================================================
    Preference writes (G9) — replaces the G8 localStorage store.
@@ -21,10 +21,7 @@ export async function updatePreference(
   key: PreferenceKey,
   value: boolean,
 ): Promise<PreferenceResult> {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) return { status: "error" };
 
   const data =

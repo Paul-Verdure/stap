@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 
 import { routing } from "@/i18n/routing";
+import { getCurrentUser } from "@/lib/auth/user";
 import { createClient } from "@/lib/supabase/server";
 import { db } from "@/lib/db";
 import {
@@ -63,10 +64,7 @@ export type CompleteState = { status: "done" | "error" };
 export async function completeOnboarding(
   payload: OnboardingPayload,
 ): Promise<CompleteState> {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) return { status: "error" };
 
   // Server-side validation (defense in depth — never trust the client).

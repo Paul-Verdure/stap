@@ -1,5 +1,6 @@
 "use server";
 
+import { getCurrentUser } from "@/lib/auth/user";
 import { db } from "@/lib/db";
 import {
   FREQUENCIES,
@@ -9,7 +10,6 @@ import {
   type DutchLevel,
   type Frequency,
 } from "@/lib/onboarding";
-import { createClient } from "@/lib/supabase/server";
 
 /* ===========================================================================
    Profile "My setup" writes (G8) — mirror the onboarding completeOnboarding
@@ -23,10 +23,7 @@ import { createClient } from "@/lib/supabase/server";
 export type SetupResult = { status: "done" | "error" };
 
 async function currentUserId(): Promise<string | null> {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   return user?.id ?? null;
 }
 

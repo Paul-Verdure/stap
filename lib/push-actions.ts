@@ -1,8 +1,8 @@
 "use server";
 
+import { getCurrentUser } from "@/lib/auth/user";
 import { db } from "@/lib/db";
 import type { PushSubscriptionPayload } from "@/lib/push";
-import { createClient } from "@/lib/supabase/server";
 
 /* ===========================================================================
    Push subscription writes (G9) — persist / remove a device's subscription.
@@ -18,10 +18,7 @@ export type PushResult = { status: "done" | "error" };
 export async function savePushSubscription(
   sub: PushSubscriptionPayload,
 ): Promise<PushResult> {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) return { status: "error" };
   if (!sub?.endpoint || !sub.p256dh || !sub.auth) return { status: "error" };
 
@@ -41,10 +38,7 @@ export async function savePushSubscription(
 export async function removePushSubscription(
   endpoint: string,
 ): Promise<PushResult> {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) return { status: "error" };
 
   // Scoped to the user so one device cannot delete another account's row.

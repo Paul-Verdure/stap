@@ -2,10 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 
+import { getCurrentUser } from "@/lib/auth/user";
 import { dateOnlyUTC } from "@/lib/date";
 import { db } from "@/lib/db";
 import { GAME_IDS, type GameId } from "@/lib/games";
-import { createClient } from "@/lib/supabase/server";
 
 /* ===========================================================================
    Played-state write (G9) — replaces lib/game-progress.ts markGamePlayed.
@@ -19,10 +19,7 @@ import { createClient } from "@/lib/supabase/server";
 export async function markGamePlayed(gameId: GameId): Promise<void> {
   if (!GAME_IDS.includes(gameId)) return;
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) return;
 
   const date = dateOnlyUTC();
