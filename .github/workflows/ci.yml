@@ -29,9 +29,11 @@ jobs:
 
       - uses: pnpm/action-setup@v4
 
+      # 22: the workspace install includes mobile/, and Expo SDK 58 / React
+      # Native 0.88 declare node ^22.13 (same major as local development).
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: pnpm
 
       # postinstall runs `prisma generate`, which reads schema.prisma and never

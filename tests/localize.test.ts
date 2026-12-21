@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { localize } from "@/lib/localize";
+import { localize } from "@stap/core/localize";
 
 /* ADR 0001 — localized catalog fields are one column per locale, read through
    this single accessor. The point of the ADR is that `locale === "fr" ? …`

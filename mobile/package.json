@@ -7,6 +7,7 @@
     "@expo-google-fonts/syne": "^0.4.2",
     "@expo/metro-runtime": "~58.0.19",
     "@react-native-async-storage/async-storage": "2.2.0",
+    "@stap/core": "workspace:*",
     "@supabase/supabase-js": "^2.120.1",
     "expo": "~58.1.4",
     "expo-asset": "~58.0.21",

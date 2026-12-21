@@ -7,7 +7,7 @@ import {
   REPEAT_WINDOW_DAYS,
   bandLevels,
   type Level,
-} from "@/lib/challenge-config";
+} from "@stap/core/challenge-config";
 
 /* ADR 0002 — the daily challenge is drawn from a sliding two-level band, not
    from everything at or below the user's level. These assert the decision, not

@@ -1,4 +1,4 @@
-import { isoDate, startOfMonthUTC, startOfWeekUTC } from "@/lib/date";
+import { isoDate, startOfMonthUTC, startOfWeekUTC } from "@stap/core/date";
 
 /* ===========================================================================
    Journal filters (G6) — pure, isomorphic filter vocabulary.

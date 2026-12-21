@@ -6,10 +6,10 @@ import {
   bandLevels,
   REPEAT_WINDOW_DAYS,
   type Level,
-} from "@/lib/challenge-config";
-import { dateOnlyUTC, hashToInt, isoDate, lastNDatesUTC, subDaysUTC } from "@/lib/date";
+} from "@stap/core/challenge-config";
+import { dateOnlyUTC, hashToInt, isoDate, lastNDatesUTC, subDaysUTC } from "@stap/core/date";
 import { db } from "@/lib/db";
-import { localize } from "@/lib/localize";
+import { localize } from "@stap/core/localize";
 
 /* ===========================================================================
    Daily-challenge selection + weekly rhythm (G4, revised in H).

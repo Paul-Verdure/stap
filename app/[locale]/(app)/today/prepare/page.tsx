@@ -16,7 +16,7 @@ import {
   getUserProfile,
   userContextName,
 } from "@/lib/challenge";
-import { localize } from "@/lib/localize";
+import { localize } from "@stap/core/localize";
 
 // Preparation — single scrollable screen, sticky commitment CTA, no bottom nav
 // (focus mode). Sections: hero recap, the situation, key words, the sentence,

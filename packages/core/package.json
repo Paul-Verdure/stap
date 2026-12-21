@@ -1,0 +1,16 @@
+{
+  "name": "@stap/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Framework-free code shared by the web app and the native app: message catalogs, pure utilities and the /api/v1 contract.",
+  "type": "module",
+  "exports": {
+    "./date": "./src/date.ts",
+    "./localize": "./src/localize.ts",
+    "./locales": "./src/locales.ts",
+    "./challenge-config": "./src/challenge-config.ts",
+    "./api-types": "./src/api-types.ts",
+    "./messages/en.json": "./messages/en.json",
+    "./messages/fr.json": "./messages/fr.json"
+  }
+}

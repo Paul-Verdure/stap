@@ -13,7 +13,7 @@ import {
   userContextName,
 } from "@/lib/challenge";
 import { getPlayedGamesToday } from "@/lib/game-plays";
-import { localize } from "@/lib/localize";
+import { localize } from "@stap/core/localize";
 
 // Games hub (G7.1) — the warm recap of the day. Renders only when today's
 // challenge is DONE (the games replay something the user actually did);

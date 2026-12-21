@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { TopBar } from "@/components/layout/top-bar";
 import { DateLine, Helper, Nl, Question } from "@/components/ui/typography";
 import { getCurrentUser } from "@/lib/auth/user";
-import { isoDate } from "@/lib/date";
+import { isoDate } from "@stap/core/date";
 import { db } from "@/lib/db";
 
 // Journal entry detail — intentionally a STUB (the detail screen is not

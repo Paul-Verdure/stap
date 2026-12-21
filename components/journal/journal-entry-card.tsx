@@ -6,7 +6,7 @@ import { RhythmUnit } from "@/components/ui/rhythm";
 import { Tag } from "@/components/ui/surface";
 import { DateLine, Nl } from "@/components/ui/typography";
 import { Link } from "@/i18n/navigation";
-import { isoDate } from "@/lib/date";
+import { isoDate } from "@stap/core/date";
 import type { JournalEntryView } from "@/lib/journal";
 
 /* ===========================================================================

@@ -1,13 +1,13 @@
+import { DEFAULT_LOCALE, LOCALES } from "@stap/core/locales";
 import { defineRouting } from "next-intl/routing";
 
 /** next-intl's own cookie name, spelled out so proxy.ts can look for it. */
 export const LOCALE_COOKIE = "NEXT_LOCALE";
 
-// UI locales: English (default) and French. Dutch is the *learning target*,
-// never a UI language, so it is intentionally absent here.
+// UI locales come from @stap/core so the native app shares the same list.
 export const routing = defineRouting({
-  locales: ["en", "fr"],
-  defaultLocale: "en",
+  locales: LOCALES,
+  defaultLocale: DEFAULT_LOCALE,
   // Always prefix the URL with the locale (/en, /fr). "/" redirects to the
   // locale the proxy resolves.
   localePrefix: "always",

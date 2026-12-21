@@ -1,4 +1,4 @@
-import type { Locale } from "@/i18n/routing";
+import type { Locale } from "./locales";
 
 /* ===========================================================================
    Localized-column accessor — the one required by ADR 0001.
@@ -16,9 +16,10 @@ import type { Locale } from "@/i18n/routing";
 =========================================================================== */
 
 // Tripwire for ADR 0001's "locale suffixes MUST stay in sync with
-// routing.locales": the mapping below is hand-written, so widening the locale
-// set has to come through here. Adding a locale to i18n/routing.ts breaks this
-// line at compile time rather than silently serving English.
+// routing.locales" (which now reads LOCALES from ./locales): the mapping below
+// is hand-written, so widening the locale set has to come through here. Adding
+// a locale to locales.ts breaks this line at compile time rather than silently
+// serving English.
 type AssertLocaleSet = Locale extends "en" | "fr"
   ? "en" | "fr" extends Locale
     ? unknown
@@ -36,7 +37,7 @@ type LocalizedFields<T> = {
  *
  * `locale` is a plain string because that is what route params hand us;
  * anything that is not a known non-default locale falls back to English,
- * matching `routing.defaultLocale` and the inline ternaries this replaces.
+ * matching `DEFAULT_LOCALE` and the inline ternaries this replaces.
  */
 export function localize<
   T extends object,

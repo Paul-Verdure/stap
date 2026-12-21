@@ -2,10 +2,10 @@ import type { LifeContextOption } from "@/components/onboarding/fields";
 import type { RhythmDay } from "@/components/ui/rhythm";
 import { getCurrentUser } from "@/lib/auth/user";
 import { getWeekRhythm } from "@/lib/challenge";
-import { startOfMonthUTC } from "@/lib/date";
+import { startOfMonthUTC } from "@stap/core/date";
 import { db } from "@/lib/db";
 import { ChallengeState } from "@/lib/generated/prisma/enums";
-import { localize } from "@/lib/localize";
+import { localize } from "@stap/core/localize";
 import type { DutchLevel, Frequency } from "@/lib/onboarding";
 
 /* ===========================================================================

@@ -8,8 +8,8 @@ import {
   getTodayChallenge,
   getUserProfile,
 } from "@/lib/challenge";
-import { dateOnlyUTC, isoDate } from "@/lib/date";
-import { localize } from "@/lib/localize";
+import { dateOnlyUTC, isoDate } from "@stap/core/date";
+import { localize } from "@stap/core/localize";
 import { buildFillRounds, type MatchPair } from "@/lib/game-content";
 import { gamePosition, GAME_IDS } from "@/lib/games";
 
