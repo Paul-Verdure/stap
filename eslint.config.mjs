@@ -33,6 +33,8 @@ const eslintConfig = defineConfig([
     ".claude/worktrees/**",
     // Generated Prisma client.
     "lib/generated/**",
+    // The Expo app has its own toolchain (npx expo lint).
+    "mobile/**",
   ]),
 ]);
 
