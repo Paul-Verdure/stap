@@ -643,7 +643,6 @@
     "close": "Close"
   },
   "Native": {
-    "notOnboarded": "Finish setting up your account on the web app first.",
     "where": "Where: {context}",
     "listen": "Listen",
     "reminder": {
@@ -657,6 +656,22 @@
     },
     "profile": {
       "placeholder": "Your settings will live here soon."
+    },
+    "onboarding": {
+      "newHere": "New to Stap?",
+      "createAccount": "Create my account",
+      "resumeTitle": "Your account is almost ready",
+      "resumeBody": "A few questions and your first phrase is waiting.",
+      "ownPaceDesc": "Whenever it suits you. One step a week is the aim.",
+      "reminderHelper": "Stap sends a notification at this time. It's what turns a phrase on a screen into one you actually say.",
+      "remindersTitle": "Your reminder",
+      "remindersWhen": "{frequency, select, DAILY {Every day} THREE_PER_WEEK {Monday, Wednesday and Friday} other {}} at {time}, Stap reminds you of the day's phrase.",
+      "remindersWhy": "The step happens out there, with a real person, not in the app. A nudge at the right moment is what gets it done.",
+      "remindersAsk": "Your phone will ask next whether Stap may send notifications.",
+      "remindersNone": "No daily reminder for now. You can turn one on from your profile whenever you like.",
+      "finishWithReminder": "Remind me and start",
+      "finish": "Let's start",
+      "signedInAs": "Signed in as {email}"
     }
   }
 }

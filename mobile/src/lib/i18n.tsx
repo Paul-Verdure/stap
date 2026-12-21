@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 import { IntlProvider } from "use-intl";
 
 import { useSession } from "./auth";
+import { useOnboarding } from "./onboarding";
 import { todayQuery } from "./queries";
 
 /* ===========================================================================
@@ -15,8 +16,8 @@ import { todayQuery } from "./queries";
    `Native` namespace of the same files.
 
    Which locale: the account's `uiLocale` once signed in (carried by
-   /api/v1/today as `user.locale`), the device language before that, English
-   when the device language is not one Stap speaks.
+   /api/v1/today as `user.locale`); before that, the language picked on the
+   onboarding's first screen, else the device language, else English.
 =========================================================================== */
 
 const MESSAGES = { en, fr } satisfies Record<Locale, typeof en>;
@@ -46,7 +47,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     enabled: !!session,
     select: (today) => today.user.locale,
   });
-  const locale = session && isLocale(accountLocale) ? accountLocale : deviceLocale();
+  const { draft } = useOnboarding();
+  const locale =
+    session && isLocale(accountLocale) ? accountLocale : (draft.locale ?? deviceLocale());
   const timeZone = getCalendars()[0]?.timeZone ?? undefined;
 
   return (

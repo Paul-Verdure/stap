@@ -1,15 +1,17 @@
+import { router } from "expo-router";
 import { useState } from "react";
-import { StyleSheet, Text } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { supabase } from "@/lib/supabase";
 import { Body, Cta, ErrorText, Screen, TextField, Title, colors, fonts } from "@/ui";
 
 // Sign-in by emailed code (ADR 0005): the same Supabase OTP the web uses, so
-// an existing account works as is. Account creation stays on the web until
-// native onboarding lands: shouldCreateUser is false.
+// an existing account works as is. shouldCreateUser stays false here: an
+// account is only created at the end of onboarding, once its answers exist.
 export function SignInScreen() {
   const t = useTranslations("Login");
+  const t2 = useTranslations("Native.onboarding");
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [sent, setSent] = useState(false);
@@ -94,10 +96,23 @@ export function SignInScreen() {
         </>
       )}
       {error && <ErrorText>{error}</ErrorText>}
+      {!sent && (
+        <View style={styles.signUp}>
+          <Body muted>{t2("newHere")}</Body>
+          <Cta label={t2("createAccount")} variant="ink" onPress={() => router.push("/onboarding")} />
+        </View>
+      )}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
   brand: { fontFamily: fonts.display, fontSize: 20, color: colors.accent },
+  signUp: {
+    gap: 12,
+    marginTop: 16,
+    paddingTop: 20,
+    borderTopWidth: 1,
+    borderTopColor: colors.hairline,
+  },
 });

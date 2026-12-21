@@ -16,6 +16,13 @@ export type CompleteState = { status: "done" | "error" };
 export async function completeOnboarding(
   userId: string,
   payload: OnboardingPayload,
+  options: {
+    /**
+     * The OS permission answer, sent by the native app (ADR 0007). The web
+     * flow never asks, so it leaves the column as it is.
+     */
+    notificationsEnabled?: boolean;
+  } = {},
 ): Promise<CompleteState> {
   // Server-side validation (defense in depth — never trust the client).
   if (!isValidOnboardingPayload(payload)) return { status: "error" };
@@ -43,6 +50,7 @@ export async function completeOnboarding(
         timezone: isValidTimezone(payload.timezone)
           ? payload.timezone
           : DEFAULT_TIMEZONE,
+        notificationsEnabled: options.notificationsEnabled,
         onboardedAt: new Date(),
         lifeContexts: { create: ctx.map((c) => ({ lifeContextId: c.id })) },
       },
