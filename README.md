@@ -69,6 +69,28 @@ pnpm dev                # http://localhost:3000 (redirects to /en)
 `pnpm dev` runs Turbopack. The service worker is disabled in development by
 default; to exercise the PWA, run a production build.
 
+### Native app (`mobile/`)
+
+The app uses native modules outside Expo Go, so it runs as a **development
+build**. iOS needs Xcode and CocoaPods (`brew install cocoapods`).
+
+```bash
+cp mobile/.env.example mobile/.env.local   # Supabase keys + EXPO_PUBLIC_API_URL
+pnpm dev --port 3001                       # the /api/v1 the app talks to
+cd mobile && npx expo run:ios              # builds, installs and starts Metro
+```
+
+`npx expo run:android` does the same with an Android emulator. Cloud builds use
+the `eas.json` profiles: `development` (internal devices),
+`development-simulator`, `preview` and `production`.
+
+- Routes live in `mobile/src/app/` (Expo Router): the `(auth)` group when
+  signed out, the `(tabs)` group when signed in.
+- Screens are built from `mobile/src/ui` (the web tokens and primitives).
+- Strings come from `packages/core/messages` via `use-intl`; native-only keys
+  sit under the `Native` namespace.
+- Server data goes through TanStack Query (`mobile/src/lib/queries.ts`).
+
 ## Environment variables
 
 See `.env.example` for the documented template. All values come from the

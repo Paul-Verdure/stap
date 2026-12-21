@@ -91,9 +91,15 @@
     "reminderOff": "Off",
     "reminderHelper": "Reminders arrive as a notification. You'll switch them on from your profile — and on iPhone, Stap has to be on the home screen first.",
     "slots": {
-      "morning": { "phrase": "in the morning, around {time}" },
-      "midday": { "phrase": "around {time}" },
-      "evening": { "phrase": "in the evening, around {time}" }
+      "morning": {
+        "phrase": "in the morning, around {time}"
+      },
+      "midday": {
+        "phrase": "around {time}"
+      },
+      "evening": {
+        "phrase": "in the evening, around {time}"
+      }
     },
     "recapName": "Name",
     "recapLevel": "Level",
@@ -635,5 +641,22 @@
   },
   "Common": {
     "close": "Close"
+  },
+  "Native": {
+    "notOnboarded": "Finish setting up your account on the web app first.",
+    "where": "Where: {context}",
+    "listen": "Listen",
+    "reminder": {
+      "title": "Daily reminder",
+      "on": "On — every day at {time}.",
+      "off": "Off. Stap can nudge you at the time you chose.",
+      "enable": "Remind me at {time}",
+      "disable": "Turn off",
+      "test": "Test it in 10 seconds",
+      "denied": "Notifications are blocked. Allow them in Settings."
+    },
+    "profile": {
+      "placeholder": "Your settings will live here soon."
+    }
   }
 }

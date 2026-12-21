@@ -1,0 +1,37 @@
+import { StyleSheet, TextInput, type TextInputProps } from "react-native";
+
+import { colors, fonts, radius, structural } from "./theme";
+
+type TextFieldProps = Omit<TextInputProps, "style" | "placeholderTextColor"> & {
+  /** Read by screen readers; also the placeholder unless one is given. */
+  label: string;
+  /** Wide letter spacing for one-time codes. */
+  code?: boolean;
+};
+
+/** Single-line input with the structural border. */
+export function TextField({ label, code, placeholder, ...props }: TextFieldProps) {
+  return (
+    <TextInput
+      accessibilityLabel={label}
+      placeholder={placeholder ?? label}
+      placeholderTextColor={colors.muted}
+      style={[styles.input, code && styles.code]}
+      {...props}
+    />
+  );
+}
+
+const styles = StyleSheet.create({
+  input: {
+    ...structural,
+    backgroundColor: colors.surface,
+    borderRadius: radius.md,
+    minHeight: 52,
+    paddingHorizontal: 16,
+    fontFamily: fonts.body,
+    fontSize: 17,
+    color: colors.foreground,
+  },
+  code: { letterSpacing: 6, fontFamily: fonts.bodySemi, fontSize: 22 },
+});
