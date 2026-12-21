@@ -24,7 +24,7 @@ export const REPLY_AUDIO_DIR = path.join(AUDIO_DIR, "replies");
 
 // The ladder is defined once, next to the selection rule that consumes it.
 // Imported (not just re-exported) because loadPhrases below walks it.
-import { LEVELS, type Level } from "../lib/challenge-config";
+import { LEVELS, type Level } from "@stap/core/challenge-config";
 
 export { LEVELS, type Level };
 

@@ -9,7 +9,7 @@ import {
   getUserProfile,
   userContextName,
 } from "@/lib/challenge";
-import { localize } from "@/lib/localize";
+import { localize } from "@stap/core/localize";
 
 // Validation main screen ("Tell me") — focus mode, no bottom nav. The recap is
 // rendered here (server) and handed to the client form, which owns the feeling

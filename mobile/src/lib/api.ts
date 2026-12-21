@@ -1,31 +1,9 @@
+import type { TodayResponse } from "@stap/core/api-types";
+
 import { supabase } from "./supabase";
 
-// Shape of GET /api/v1/today (app/api/v1/today/route.ts in the web app).
-export type Today = {
-  user: {
-    name: string | null;
-    locale: "en" | "fr";
-    reminderTime: string | null;
-    timezone: string | null;
-  };
-  challenge: {
-    id: string;
-    date: string;
-    state: "PENDING" | "PREPARED" | "DONE" | "SKIPPED" | "MISSED";
-    phrase: {
-      slug: string;
-      nl: string;
-      ipa: string;
-      phonetic: string;
-      meaning: string;
-      situation: string;
-      tips: string[];
-      context: string | null;
-      audioUrl: string | null;
-      reply: { nl: string; meaning: string; audioUrl: string | null } | null;
-    };
-  } | null;
-};
+// Shape of GET /api/v1/today, shared with the web route through @stap/core.
+export type Today = TodayResponse;
 
 export class ApiError extends Error {
   constructor(public status: number, public code: string) {

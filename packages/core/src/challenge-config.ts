@@ -1,7 +1,7 @@
 /* ===========================================================================
    Daily-challenge selection tuning.
    ---------------------------------------------------------------------------
-   Shared by the runtime (lib/challenge.ts) and the catalog lint
+   Shared by the runtime (lib/challenge.ts in the web app) and the catalog lint
    (scripts/content-check.ts). Dependency-free on purpose: the lint validates
    the JSON sources without a database, so it must be able to import these
    numbers without dragging in Prisma.

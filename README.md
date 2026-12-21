@@ -36,7 +36,7 @@ default and progress is a weekly target, not a streak — a missed day is
 | Database / Auth | Supabase (PostgreSQL) via `@supabase/ssr` | 0.10.3 |
 | PWA | Serwist via `@serwist/turbopack` | 9.5.11 |
 | i18n | next-intl (`[locale]` routing) | 4.12.0 |
-| Package manager | pnpm | 10.x |
+| Package manager | pnpm (workspace: web root, `mobile/`, `packages/*`) | 10.x |
 | Deployment target | Vercel | — |
 
 ### Design system — "soft brutalism"
@@ -53,14 +53,15 @@ Frozen palette and typography, exposed as Tailwind v4 tokens in
 
 ## Prerequisites
 
-- Node.js 20+
+- Node.js 22 (`^22.13`): the workspace install includes `mobile/`, and Expo
+  SDK 58 / React Native 0.88 require it. CI runs on Node 22 too.
 - pnpm (`corepack enable && corepack prepare pnpm@latest --activate`)
 - A Supabase project (for real database/auth — see below)
 
 ## Getting started
 
 ```bash
-pnpm install            # also runs `prisma generate` (postinstall)
+pnpm install            # whole workspace; also runs `prisma generate` (postinstall)
 cp .env.example .env    # then fill in the Supabase values
 pnpm dev                # http://localhost:3000 (redirects to /en)
 ```
@@ -93,6 +94,7 @@ Supabase dashboard ("Connect" → Prisma / ORMs).
 | `pnpm typecheck` | `tsc --noEmit` |
 | `pnpm test` | Unit tests (Vitest) — `pnpm test:watch` to iterate |
 | `pnpm content:check` | Validate the seed catalog (add `--strict` to enforce coverage) |
+| `pnpm stats` | Read-only retention funnel from the database: signed up, onboarded, reminder set, notifications enabled, first challenge done, returned D+1 / D+7 |
 | `pnpm icons:generate` | Rasterize the app icons from their two SVG masters |
 | `pnpm db:seed` | Sync the catalog from `prisma/seed-data/` |
 | `pnpm db:generate` | Generate the Prisma client |
@@ -109,6 +111,7 @@ app/
     (public)/          onboarding/, login/, legal/
     ~offline/          PWA offline fallback page
   api/cron/reminders/  Daily Web Push sender (Vercel Cron)
+  api/v1/              Bearer-token JSON API for the native app (today/)
   auth/confirm/        Sign-in link target: verifies the OTP, sets the session
   manifest.ts          Web app manifest
   sw.ts                Service worker (Serwist)
@@ -117,12 +120,23 @@ app/
 components/            ui/, layout/, challenge/, games/, onboarding/, profile/
 i18n/                  routing.ts, request.ts, navigation.ts
 lib/
+  *-actions.ts         Server actions: thin wrappers (session auth -> service)
+  services/            Domain logic as plain functions of a userId, shared by
+                       the server actions and /api/v1; rules.ts = pure checks
+  api/http.ts          /api/v1 plumbing: bearer auth, { error: code }, zod
   challenge.ts         Daily-challenge selection + weekly rhythm
-  challenge-config.ts  Level band, repeat window, derived pool floor (ADR 0002)
-  localize.ts          The localized-column accessor required by ADR 0001
   db.ts                Prisma client singleton (pg driver adapter)
   supabase/            client.ts (browser), server.ts (RSC), middleware.ts
-messages/              en.json, fr.json
+mobile/                Expo (React Native) app — pnpm workspace member, own
+                       toolchain; excluded from the web's tsc, ESLint and Vercel
+packages/core/         @stap/core, shared by web and mobile (TS sources, no build)
+  messages/            en.json, fr.json (next-intl and the native app)
+  src/
+    api-types.ts       The /api/v1 contract (response and error shapes)
+    challenge-config.ts  Level band, repeat window, derived pool floor (ADR 0002)
+    date.ts            UTC day/week keys
+    locales.ts         UI locale list (en, fr)
+    localize.ts        The localized-column accessor required by ADR 0001
 prisma/
   schema.prisma        Business models (see ADR 0001 for localized columns)
   migrations/          Includes hand-written RLS and CHECK constraints
@@ -131,6 +145,7 @@ scripts/
   catalog-source.ts    Shared reader for the seed JSON
   content-check.ts     Catalog lint (`pnpm content:check`)
   db-seed.ts           Idempotent catalog sync
+  stats.ts             Read-only retention funnel (`pnpm stats`)
 tests/                 Vitest unit suite (pure logic; no DB, no network)
 proxy.ts               Next 16 middleware: next-intl + Supabase session
 types/                 Shared TypeScript types
@@ -158,7 +173,7 @@ types/                 Shared TypeScript types
   avoid recent phrases and yesterday's theme. Each narrowing falls back rather
   than leaving a user with nothing. `pnpm content:check` validates the sources
   without a database and enforces the volume the rule needs — it imports the
-  runtime's own constants from `lib/challenge-config.ts` so the thresholds
+  runtime's own constants from `packages/core/src/challenge-config.ts` so the thresholds
   cannot drift from the behaviour they protect.
 - **i18n**: `next-intl` with an always-prefixed `[locale]` segment and
   browser/cookie locale detection. The middleware lives in `proxy.ts`
@@ -177,6 +192,8 @@ tests read as the decision rather than as a restatement of the code.
   derived pool floor.
 - `tests/localize.test.ts` — the ADR 0001 accessor and its English fallback.
 - `tests/date.test.ts` — the UTC day/week boundaries the whole cadence rests on.
+- `tests/services-rules.test.ts` — the input rules every service enforces
+  before writing (heard words, onboarding payload, reminder slot).
 - `tests/game-content.test.ts` — deterministic seeding, so a refresh cannot
   reshuffle a board mid-game.
 - `tests/theme-contrast.test.ts` — the palette's contrast contract, checked in

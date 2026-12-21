@@ -1,6 +1,6 @@
 import "server-only";
 
-import { dateOnlyUTC } from "@/lib/date";
+import { dateOnlyUTC } from "@stap/core/date";
 import { db } from "@/lib/db";
 import { GAME_IDS, type GameId } from "@/lib/games";
 

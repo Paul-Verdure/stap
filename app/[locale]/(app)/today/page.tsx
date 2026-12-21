@@ -24,7 +24,7 @@ import {
   getWeekRhythm,
   userContextName,
 } from "@/lib/challenge";
-import { localize } from "@/lib/localize";
+import { localize } from "@stap/core/localize";
 
 // Home / daily challenge — one route, three states driven by the DB:
 //   PENDING  -> State 1 "to do"

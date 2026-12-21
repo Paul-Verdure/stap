@@ -1,4 +1,4 @@
-import { hashToInt } from "@/lib/date";
+import { hashToInt } from "@stap/core/date";
 
 /* ===========================================================================
    Game content builders (G7) — pure, isomorphic. They turn the day's phrase

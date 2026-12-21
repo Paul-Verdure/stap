@@ -8,7 +8,7 @@ import {
   startOfMonthUTC,
   startOfWeekUTC,
   subDaysUTC,
-} from "@/lib/date";
+} from "@stap/core/date";
 
 /* The "day" key is UTC on purpose (documented simplification). These tests pin
    that choice down: the failure mode they guard against is a helper quietly

@@ -6,8 +6,8 @@ import webpush from "web-push";
 import { db } from "@/lib/db";
 import type { Frequency } from "@/lib/onboarding";
 import { isReminderDue } from "@/lib/reminders";
-import en from "@/messages/en.json";
-import fr from "@/messages/fr.json";
+import en from "@stap/core/messages/en.json";
+import fr from "@stap/core/messages/fr.json";
 
 /* ===========================================================================
    Daily-reminder sender (G9) — server-only Web Push delivery.

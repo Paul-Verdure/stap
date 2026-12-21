@@ -14,7 +14,7 @@ import {
   bandLevels,
   MIN_BAND_CONTEXT_POOL,
   REPEAT_WINDOW_DAYS,
-} from "../lib/challenge-config";
+} from "@stap/core/challenge-config";
 import {
   LEVELS,
   loadAudioSlugs,

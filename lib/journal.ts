@@ -1,7 +1,7 @@
 import type { UserProfile } from "@/lib/challenge";
-import { isoDate, startOfMonthUTC, startOfWeekUTC, subDaysUTC } from "@/lib/date";
+import { isoDate, startOfMonthUTC, startOfWeekUTC, subDaysUTC } from "@stap/core/date";
 import { db } from "@/lib/db";
-import { localize } from "@/lib/localize";
+import { localize } from "@stap/core/localize";
 import {
   matchesJournalFilters,
   type JournalFacet,

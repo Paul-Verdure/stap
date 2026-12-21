@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
+  // @stap/core (packages/core) ships TypeScript sources, not a build: Next
+  // compiles it like app code. It is shared with the native app in mobile/.
+  transpilePackages: ["@stap/core"],
   experimental: {
     // Client router cache: keep dynamic page segments reusable for 30s so
     // switching back to a tab just visited is instant instead of refetching
