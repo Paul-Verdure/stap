@@ -65,9 +65,17 @@ export type UserProfile = {
 export const getUserProfile = cache(async (): Promise<UserProfile | null> => {
   const user = await getCurrentUser();
   if (!user) return null;
+  return loadUserProfile(user.id);
+});
 
+/**
+ * Load a profile by user id, or null when the user has not finished
+ * onboarding. Split from getUserProfile so the bearer-token API can reuse it
+ * without the cookie-based session lookup.
+ */
+export async function loadUserProfile(userId: string): Promise<UserProfile | null> {
   const row = await db.user.findUnique({
-    where: { id: user.id },
+    where: { id: userId },
     select: {
       id: true,
       displayName: true,
@@ -85,7 +93,7 @@ export const getUserProfile = cache(async (): Promise<UserProfile | null> => {
     level: row.level,
     contextSlugs: row.lifeContexts.map((c) => c.lifeContext.slug),
   };
-});
+}
 
 /**
  * Narrow `pool` by `keep`, unless that would empty it.
