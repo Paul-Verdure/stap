@@ -1,29 +1,71 @@
-import type { TodayResponse } from "@stap/core/api-types";
+import type { ApiErrorBody, ApiErrorCode } from "@stap/core/api-types";
 
 import { supabase } from "./supabase";
 
-// Shape of GET /api/v1/today, shared with the web route through @stap/core.
-export type Today = TodayResponse;
+/* ===========================================================================
+   /api/v1 client: one fetch helper for every endpoint.
+   ---------------------------------------------------------------------------
+   Adds the Supabase access token as a bearer, and turns any failure into an
+   ApiError carrying a typed code: the server's `{ error: code }` when it sent
+   one, `network_error` when the request never got an answer.
+=========================================================================== */
+
+const BASE_URL = process.env.EXPO_PUBLIC_API_URL ?? "https://stap-nine.vercel.app";
+
+export type ClientErrorCode = ApiErrorCode | "network_error";
+
+const SERVER_CODES: readonly ApiErrorCode[] = [
+  "unauthorized",
+  "not_onboarded",
+  "invalid_input",
+  "internal_error",
+];
 
 export class ApiError extends Error {
-  constructor(public status: number, public code: string) {
+  constructor(
+    readonly code: ClientErrorCode,
+    /** HTTP status, or 0 when there was no response. */
+    readonly status: number,
+  ) {
     super(code);
+    this.name = "ApiError";
   }
 }
 
-const BASE = process.env.EXPO_PUBLIC_API_URL ?? "https://stap-nine.vercel.app";
+export function isApiError(error: unknown, code?: ClientErrorCode): error is ApiError {
+  return error instanceof ApiError && (code === undefined || error.code === code);
+}
 
-export async function fetchToday(): Promise<Today> {
+function codeFromBody(body: unknown, status: number): ApiErrorCode {
+  const code = (body as Partial<ApiErrorBody> | null)?.error;
+  if (code && SERVER_CODES.includes(code)) return code;
+  // A body we do not recognize (proxy page, HTML error): fall back on the status.
+  return status === 401 ? "unauthorized" : "internal_error";
+}
+
+export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
-  if (!token) throw new ApiError(401, "unauthorized");
+  if (!token) throw new ApiError("unauthorized", 401);
 
-  const res = await fetch(`${BASE}/api/v1/today`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  if (!res.ok) {
-    const body = await res.json().catch(() => ({}));
-    throw new ApiError(res.status, body.error ?? "http_error");
+  let res: Response;
+  try {
+    res = await fetch(`${BASE_URL}${path}`, {
+      ...init,
+      headers: {
+        Accept: "application/json",
+        ...(init.body ? { "Content-Type": "application/json" } : null),
+        ...init.headers,
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  } catch {
+    throw new ApiError("network_error", 0);
   }
-  return res.json();
+
+  if (!res.ok) {
+    const body: unknown = await res.json().catch(() => null);
+    throw new ApiError(codeFromBody(body, res.status), res.status);
+  }
+  return (await res.json()) as T;
 }
