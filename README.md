@@ -7,8 +7,10 @@ target language is **Dutch** only.
 
 One real-life challenge a day: a Dutch phrase to actually say to someone,
 with the situation to look out for, what to watch in your pronunciation, and
-what the other person is likely to say back. No streaks, no scores — a missed
-day is "missed", never "failed".
+what the other person is likely to say back. The point is practising in a
+real-life context, so the app works to bring you back: reminders are on by
+default and progress is a weekly target, not a streak — a missed day is
+"missed", never "failed" (see [ADR 0007](docs/decisions/0007-retention-reminders-by-default.md)).
 
 > Status: feature-complete for v1. Onboarding, the daily challenge and its
 > preparation/validation flow, the journal, three micro-games, the profile,
@@ -218,6 +220,7 @@ Architecture decisions with lasting consequences are recorded in
 | [0004](docs/decisions/0004-catalog-audio-source.md) | Catalog audio is synthesized with Google Cloud TTS using one `nl-NL` voice throughout, not recorded and not varied by register. |
 | [0005](docs/decisions/0005-sign-in-code.md) | Sign-in is a numeric code typed into the app, with the emailed link kept as a shortcut — iOS never opens a link in an installed web app. |
 | [0006](docs/decisions/0006-app-icon.md) | The app icon is a drawn staircase, rasterized to PNG from two SVG masters by a committed script — an icon cannot load a webfont, and iOS needs a raster. |
+| [0007](docs/decisions/0007-retention-reminders-by-default.md) | Retention is a goal: reminders are on by default (plus an evening follow-up), regularity is a weekly target rather than a streak, and success is measured in real-life steps per active user per week. |
 
 ## Connecting Supabase
 

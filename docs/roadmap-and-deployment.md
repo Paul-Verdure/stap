@@ -19,9 +19,11 @@ placeholder). The data models and routes exist; the experiences do not yet.
 | **This week's vocabulary** | `/games/review` — stub; home "review link" | A spaced-exposure review of the `VocabularyCard`s the user has met this week. |
 | **Catalog audio playback** | **Shipped.** 226 phrase clips + 218 reply clips, Google TTS `nl-NL-Chirp3-HD-Achernar` (ADR 0004), live in the bucket and cached offline by `app/sw.ts`. Verified in the browser: the pronunciation buttons play and the Listen game runs its real, non-degraded branch. | Nothing outstanding. Regeneration is `pnpm audio:generate --force`; `content:check --strict` blocks any new phrase shipped without its clip. A future revisit would be human recordings over TTS. |
 
-> Product invariants still apply to all of the above: no streaks, amber-only
-> palette, "Missed" never "Failed", Dutch always `lang="nl"`. See the Phase G
-> planning docs / handoffs for the design contract.
+> Product invariants still apply to all of the above: amber-only palette,
+> "Missed" never "Failed", Dutch always `lang="nl"`. The former "no streaks,
+> opt-in reminders" invariant is superseded by
+> [ADR 0007](decisions/0007-retention-reminders-by-default.md): reminders on by
+> default and a weekly target — still no streak counter, no score.
 
 ---
 
