@@ -3,6 +3,8 @@ import type { Locale } from "@stap/core/locales";
 import type { DutchLevel, Frequency, ReminderSlot } from "@stap/core/onboarding";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
+import { supabase } from "./supabase";
+
 /* ===========================================================================
    Onboarding answers, held above the router.
    ---------------------------------------------------------------------------
@@ -85,6 +87,14 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
     setDraft(initialDraft);
     void AsyncStorage.removeItem(STORAGE_KEY).catch(() => undefined);
   }, []);
+
+  // The draft holds a name and an email: it goes with the session.
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_OUT") reset();
+    });
+    return () => data.subscription.unsubscribe();
+  }, [reset]);
 
   const value = useMemo(
     () => ({ draft, hydrated, patch, reset, finishing, setFinishing }),

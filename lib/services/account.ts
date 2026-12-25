@@ -1,3 +1,5 @@
+import type { AccountExport } from "@stap/core/api-types";
+
 import { db } from "@/lib/db";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -14,40 +16,11 @@ import { createAdminClient } from "@/lib/supabase/admin";
    on the web, a token the native app drops.
 =========================================================================== */
 
+export type { AccountExport } from "@stap/core/api-types";
+
 export type ExportResult =
   | { status: "done"; data: AccountExport }
   | { status: "error" };
-
-export type AccountExport = {
-  exportedAt: string;
-  profile: {
-    email: string;
-    displayName: string | null;
-    uiLocale: string;
-    level: string | null;
-    frequency: string | null;
-    reminderTime: string | null;
-    createdAt: string;
-    onboardedAt: string | null;
-    lifeContexts: string[];
-  };
-  journal: {
-    date: string;
-    feeling: string | null;
-    phrase: string;
-    meaningEn: string;
-    meaningFr: string;
-    note: string | null;
-    heardWords: string[];
-    savedAt: string;
-  }[];
-  challenges: {
-    date: string;
-    state: string;
-    feeling: string | null;
-    phrase: string;
-  }[];
-};
 
 /**
  * Account deletion — irreversible hard delete (ADR 0003).
@@ -62,12 +35,13 @@ export type AccountExport = {
  *
  * The service-role client is required here (the admin API is the only way to
  * remove an auth user) and is server-only — see lib/supabase/admin.ts.
- * Returns whether the identity is gone.
+ * Returns whether the identity is gone — including when it already was, so a
+ * client that lost the first answer can safely ask again.
  */
 export async function deleteAccount(userId: string): Promise<boolean> {
   const admin = createAdminClient();
   const { error } = await admin.auth.admin.deleteUser(userId);
-  return !error;
+  return !error || error.code === "user_not_found";
 }
 
 export async function exportMyData(userId: string): Promise<ExportResult> {

@@ -655,7 +655,22 @@
       "denied": "Les notifications sont bloquées. Autorise-les dans Réglages."
     },
     "profile": {
-      "placeholder": "Tes réglages arriveront ici bientôt."
+      "signedInAs": "Connecté avec {email}",
+      "loadError": "Impossible de charger tes réglages.",
+      "rhythmValue": "{frequency}, {time}",
+      "notifications": {
+        "title": "Rappels",
+        "label": "Notifications",
+        "on": "{days, select, weekly {Lundi, mercredi et vendredi à {time}.} other {Tous les jours à {time}.}}",
+        "noTime": "Pas de rappel quotidien. Choisis une heure dans Rythme des défis.",
+        "off": "Désactivées. C'est plus facile de dire la phrase à quelqu'un quand Stap te le rappelle.",
+        "denied": "Ton téléphone bloque les notifications de Stap : aucun rappel ne peut t'arriver. Autorise-les dans Réglages, puis reviens ici.",
+        "openSettings": "Ouvrir Réglages",
+        "scheduleError": "Le rappel n'a pas pu être programmé. Désactive puis réactive les notifications."
+      },
+      "exportDesc": "Ton journal, tes défis et tes réglages dans un fichier JSON, à enregistrer ou envoyer où tu veux.",
+      "deleteHint": "Tes rappels sur ce téléphone sont annulés aussi. Pour garder une copie de ton journal, exporte d'abord tes données.",
+      "deleteUnconfirmed": "Stap n'a pas reçu de réponse : on ne sait pas si ton compte a été supprimé. Vérifie ta connexion et réessaie."
     },
     "onboarding": {
       "newHere": "Nouveau sur Stap ?",

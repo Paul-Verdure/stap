@@ -106,3 +106,69 @@ export type OnboardingResponse = { onboarded: true };
 export type LifeContextsResponse = {
   contexts: { slug: string; name: string }[];
 };
+
+/** GET /api/v1/profile — the account and every setting the app can edit. */
+export type ProfileResponse = {
+  email: string;
+  displayName: string | null;
+  locale: Locale;
+  level: DutchLevel | null;
+  /** Life-context slugs; names come from `GET /life-contexts`. */
+  contexts: string[];
+  frequency: Frequency | null;
+  /** Local "HH:mm" slot, or null for none. */
+  reminderTime: string | null;
+  /** The stored choice. Whether the OS allows them is the device's to say. */
+  notificationsEnabled: boolean;
+};
+
+/**
+ * PATCH /api/v1/profile — change some settings; answers the whole profile
+ * (ProfileResponse) as stored. At least one field. `frequency` and
+ * `reminderTime` only make sense together, so they are sent together.
+ */
+export type ProfileUpdateRequest = {
+  locale?: Locale;
+  level?: DutchLevel;
+  /** 1 to 4 slugs, no duplicates. Replaces the current selection. */
+  contexts?: string[];
+  frequency?: Frequency;
+  /** Must be null for OWN_PACE. */
+  reminderTime?: string | null;
+  notificationsEnabled?: boolean;
+};
+
+/** GET /api/v1/account/export — everything Stap holds about the user (GDPR). */
+export type AccountExport = {
+  exportedAt: string;
+  profile: {
+    email: string;
+    displayName: string | null;
+    uiLocale: string;
+    level: string | null;
+    frequency: string | null;
+    reminderTime: string | null;
+    createdAt: string;
+    onboardedAt: string | null;
+    lifeContexts: string[];
+  };
+  journal: {
+    date: string;
+    feeling: string | null;
+    phrase: string;
+    meaningEn: string;
+    meaningFr: string;
+    note: string | null;
+    heardWords: string[];
+    savedAt: string;
+  }[];
+  challenges: {
+    date: string;
+    state: string;
+    feeling: string | null;
+    phrase: string;
+  }[];
+};
+
+/** DELETE /api/v1/account success body. The account is gone for good. */
+export type AccountDeletedResponse = { deleted: true };

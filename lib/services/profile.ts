@@ -1,3 +1,4 @@
+import type { ProfileResponse } from "@stap/core/api-types";
 import { LOCALES, type Locale } from "@stap/core/locales";
 
 import { db } from "@/lib/db";
@@ -10,11 +11,45 @@ import {
 import { resolveReminder } from "@/lib/services/rules";
 
 /* ===========================================================================
-   Profile "My setup" writes (G8). Validate defensively (never trust the
-   client) and scope every write to `userId` (Prisma bypasses RLS).
+   Profile "My setup": the read the native app edits from, and the writes
+   (G8). Validate defensively (never trust the client) and scope every query
+   to `userId` (Prisma bypasses RLS).
 =========================================================================== */
 
 export type SetupResult = { status: "done" | "error" };
+
+/**
+ * The settings the native Profile shows, or null when the user has not
+ * finished onboarding (same rule as loadUserProfile: no level, no profile).
+ */
+export async function getProfile(userId: string): Promise<ProfileResponse | null> {
+  const row = await db.user.findUnique({
+    where: { id: userId },
+    select: {
+      email: true,
+      displayName: true,
+      uiLocale: true,
+      level: true,
+      frequency: true,
+      reminderTime: true,
+      notificationsEnabled: true,
+      lifeContexts: { select: { lifeContext: { select: { slug: true } } } },
+    },
+  });
+  if (!row?.level) return null;
+
+  return {
+    email: row.email,
+    displayName: row.displayName,
+    locale: row.uiLocale,
+    level: row.level,
+    contexts: row.lifeContexts.map((c) => c.lifeContext.slug),
+    frequency: row.frequency,
+    reminderTime: row.reminderTime,
+    // Never answered means on, as on the web (opt-out default).
+    notificationsEnabled: row.notificationsEnabled ?? true,
+  };
+}
 
 export async function updateLevel(
   userId: string,

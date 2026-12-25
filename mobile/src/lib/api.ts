@@ -12,6 +12,9 @@ import { supabase } from "./supabase";
 
 const BASE_URL = process.env.EXPO_PUBLIC_API_URL ?? "https://stap-nine.vercel.app";
 
+/** A page of the web app, which serves the API from the same origin. */
+export const webUrl = (path: string) => `${BASE_URL}${path}`;
+
 export type ClientErrorCode = ApiErrorCode | "network_error";
 
 const SERVER_CODES: readonly ApiErrorCode[] = [
