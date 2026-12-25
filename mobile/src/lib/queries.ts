@@ -2,7 +2,7 @@ import type { LifeContextsResponse, TodayResponse, UpcomingResponse } from "@sta
 import type { Locale } from "@stap/core/locales";
 import { queryOptions, useQuery, type UseQueryResult } from "@tanstack/react-query";
 import { useFocusEffect } from "expo-router";
-import { useCallback, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 import { apiFetch } from "./api";
 
@@ -46,15 +46,21 @@ export function useToday() {
  * Refetch stale data when a screen regains focus (tab switch, back
  * navigation). App-level focus is handled by the focusManager instead.
  */
-export function useRefreshOnFocus(query: Pick<UseQueryResult, "refetch" | "isStale">) {
+export function useRefreshOnFocus({ refetch, isStale }: Pick<UseQueryResult, "refetch" | "isStale">) {
   const first = useRef(true);
+  // Read through a ref: as a dependency, each new state of the query would run
+  // the focus effect again, and a failing query would refetch without end.
+  const stale = useRef(isStale);
+  useEffect(() => {
+    stale.current = isStale;
+  }, [isStale]);
   useFocusEffect(
     useCallback(() => {
       if (first.current) {
         first.current = false;
         return;
       }
-      if (query.isStale) void query.refetch();
-    }, [query]),
+      if (stale.current) void refetch();
+    }, [refetch]),
   );
 }

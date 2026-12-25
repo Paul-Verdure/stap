@@ -680,8 +680,8 @@
       "noChanceUndo": "Actually, I said it",
       "offline": "Offline: you can still read and hear your phrase.",
       "offlineEmpty": "No internet connection. Reconnect to see today's phrase.",
-      "week": "{done} of {target} {target, plural, one {step} other {steps}} this week",
-      "weekReached": "Weekly target reached: {done, plural, one {# step} other {# steps}}"
+      "week": "Steps this week: {done} of {target}",
+      "weekReached": "Weekly target reached ({done} of {target})"
     },
     "challenge": {
       "offlineAction": "You're offline: nothing is saved yet. Stay on this screen and try again once connected.",

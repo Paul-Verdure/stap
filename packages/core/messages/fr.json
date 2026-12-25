@@ -680,8 +680,8 @@
       "noChanceUndo": "Finalement, je l'ai dite",
       "offline": "Hors ligne : tu peux relire ta phrase et l'écouter.",
       "offlineEmpty": "Pas de connexion internet. Reconnecte-toi pour voir ta phrase du jour.",
-      "week": "{done} sur {target} {target, plural, one {pas} other {pas}} cette semaine",
-      "weekReached": "Objectif de la semaine atteint : {done, plural, one {# pas} other {# pas}}"
+      "week": "{done} pas sur {target} cette semaine",
+      "weekReached": "Objectif de la semaine atteint ({done} sur {target})"
     },
     "challenge": {
       "offlineAction": "Tu es hors ligne : rien n'est enregistré pour l'instant. Reste sur cet écran et réessaie une fois connecté.",

@@ -18,7 +18,8 @@ export function WeekProgress({
 }) {
   const t = useTranslations("Native.today");
   const ink = onHero ? colors.heroFg : colors.foreground;
-  const label = done >= target ? t("weekReached", { done }) : t("week", { done, target });
+  // No ICU plurals here: Hermes ships without Intl.PluralRules.
+  const label = t(done >= target ? "weekReached" : "week", { done, target });
 
   return (
     <View accessible accessibilityLabel={label} style={styles.wrap}>
