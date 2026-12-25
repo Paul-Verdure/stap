@@ -8,26 +8,26 @@
   },
   "Login": {
     "title": "Bon retour",
-    "subtitle": "Saisissez l'adresse e-mail liée à votre compte et nous vous enverrons un code de connexion.",
+    "subtitle": "Saisis l'adresse e-mail liée à ton compte et nous t'enverrons un code de connexion.",
     "emailLabel": "Adresse e-mail",
-    "emailPlaceholder": "vous@exemple.com",
-    "submit": "Envoyez-moi un code",
+    "emailPlaceholder": "toi@exemple.com",
+    "submit": "Envoie-moi un code",
     "sending": "Envoi…",
-    "codeTitle": "Saisissez votre code",
+    "codeTitle": "Saisis ton code",
     "codeLabel": "Code de connexion",
     "codeSentTo": "Nous avons envoyé un code à {email}. Il est dans l'objet de l'e-mail : pas besoin d'ouvrir le message.",
-    "codeError": "Ce code est invalide ou a expiré. Demandez-en un nouveau.",
+    "codeError": "Ce code est invalide ou a expiré. Demandes-en un nouveau.",
     "verify": "Se connecter",
     "verifying": "Connexion…",
     "resend": "Envoyer un nouveau code",
     "resent": "Un nouveau code est en route.",
     "changeEmail": "Utiliser une autre adresse",
     "linkHint": "Sur ordinateur, le lien contenu dans le même e-mail fonctionne aussi.",
-    "error": "Une erreur s'est produite. Réessayez.",
+    "error": "Une erreur s'est produite. Réessaie.",
     "back": "Revenir au début",
     "deleted": {
-      "title": "Votre compte a été supprimé",
-      "body": "Tout ce qui y était rattaché a été effacé. Vous êtes le bienvenu quand vous voulez — vous reconnecter ouvrira un nouveau compte."
+      "title": "Ton compte a été supprimé",
+      "body": "Tout ce qui y était rattaché a été effacé. Tu es le bienvenu quand tu veux — te reconnecter ouvrira un nouveau compte."
     }
   },
   "Onboarding": {
@@ -37,18 +37,18 @@
     "getStarted": "Commencer",
     "haveAccount": "J'ai déjà un compte",
     "finish": "J'y suis",
-    "languagePrompt": "Choisissez votre langue",
+    "languagePrompt": "Choisis ta langue",
     "s1Title": "Bienvenue sur Stap",
-    "s2Title": "Quel est votre prénom ?",
-    "s3Title": "Votre niveau de néerlandais",
-    "s4Title": "Où allez-vous parler néerlandais ?",
-    "s5Title": "Votre rythme",
+    "s2Title": "Quel est ton prénom ?",
+    "s3Title": "Ton niveau de néerlandais",
+    "s4Title": "Où vas-tu parler néerlandais ?",
+    "s5Title": "Ton rythme",
     "s6Title": "Prêt à commencer",
-    "welcomeTagline": "Apprenez le néerlandais en le pratiquant — un pas réel à la fois.",
-    "languageTeaser": "Votre langue d'apprentissage reste le néerlandais.",
+    "welcomeTagline": "Apprends le néerlandais en le pratiquant — un pas réel à la fois.",
+    "languageTeaser": "Ta langue d'apprentissage reste le néerlandais.",
     "nameLabel": "Prénom",
     "namePlaceholder": "Sofie",
-    "nameHelper": "On l'utilisera pour vous saluer — votre prénom suffit.",
+    "nameHelper": "On l'utilisera pour te saluer — ton prénom suffit.",
     "levels": {
       "A0": {
         "name": "Tout début",
@@ -71,7 +71,7 @@
         "desc": "Je suis déjà assez à l'aise."
       }
     },
-    "contextsHelper": "Choisissez de 1 à 4 — où vous parlerez vraiment néerlandais.",
+    "contextsHelper": "Choisis de 1 à 4 — là où tu parleras vraiment néerlandais.",
     "contextsCount": "{count} sur {max} sélectionnés",
     "frequency": {
       "DAILY": {
@@ -89,7 +89,7 @@
     },
     "reminderTitle": "Rappel quotidien",
     "reminderOff": "Désactivé",
-    "reminderHelper": "Les rappels arrivent en notification. Vous les activerez depuis votre profil — et sur iPhone, Stap doit d'abord être installé sur l'écran d'accueil.",
+    "reminderHelper": "Les rappels arrivent en notification. Tu les activeras depuis ton profil — et sur iPhone, Stap doit d'abord être installé sur l'écran d'accueil.",
     "slots": {
       "morning": {
         "phrase": "le matin, vers {time}"
@@ -105,25 +105,25 @@
     "recapLevel": "Niveau",
     "recapContexts": "Contextes",
     "recapRhythm": "Rythme",
-    "teaserTitle": "Votre premier pas",
-    "teaserBody": "Une phrase vous attend, choisie pour là où vous l'utiliserez vraiment.",
+    "teaserTitle": "Ton premier pas",
+    "teaserBody": "Une phrase t'attend, choisie pour là où tu l'utiliseras vraiment.",
     "emailLabel": "Adresse e-mail",
-    "emailPlaceholder": "vous@exemple.com",
-    "emailHelper": "On vous envoie un code pour terminer — aucun mot de passe.",
+    "emailPlaceholder": "toi@exemple.com",
+    "emailHelper": "On t'envoie un code pour terminer — aucun mot de passe.",
     "edit": "Modifier mes réponses",
     "sending": "Envoi…",
-    "codeTitle": "Saisissez votre code",
+    "codeTitle": "Saisis ton code",
     "codeLabel": "Code de confirmation",
     "codeSentTo": "Nous avons envoyé un code à {email}. Il est dans l'objet de l'e-mail : pas besoin d'ouvrir le message.",
-    "codeError": "Ce code est invalide ou a expiré. Demandez-en un nouveau.",
+    "codeError": "Ce code est invalide ou a expiré. Demandes-en un nouveau.",
     "verify": "Terminer",
     "verifying": "Vérification…",
     "resend": "Envoyer un nouveau code",
     "resent": "Un nouveau code est en route.",
     "changeEmail": "Utiliser une autre adresse",
     "linkHint": "Sur ordinateur, le lien contenu dans le même e-mail fonctionne aussi.",
-    "finalizing": "Configuration de votre compte…",
-    "errorGeneric": "Une erreur s'est produite. Réessayez.",
+    "finalizing": "Configuration de ton compte…",
+    "errorGeneric": "Une erreur s'est produite. Réessaie.",
     "retry": "Réessayer"
   },
   "Nav": {
@@ -137,14 +137,14 @@
   },
   "Today": {
     "title": "Aujourd'hui",
-    "placeholder": "Votre défi du jour s'affiche ici.",
+    "placeholder": "Ton défi du jour s'affiche ici.",
     "greeting": "Salut {name},",
     "challengeEyebrow": "Défi du jour",
     "getReady": "Je me prépare",
     "markDone": "Fait",
     "vocabHead": "Mots à connaître",
     "weekSteps": "Cette semaine : {count, plural, one {# pas} other {# pas}}",
-    "noChallenge": "Aucun défi ne correspond encore à vos réglages — revenez bientôt.",
+    "noChallenge": "Aucun défi ne correspond encore à tes réglages — reviens bientôt.",
     "greetingReady": "Prêt, {name} ?",
     "prepStatus": "Prépa vue",
     "resumePrep": "Reprendre la prépa",
@@ -153,16 +153,16 @@
     "addToJournal": "Ajouter à mon journal",
     "playRecap": "Revoir la journée",
     "tomorrowTitle": "Demain",
-    "tomorrowBody": "Un nouveau pas vous attendra."
+    "tomorrowBody": "Un nouveau pas t'attendra."
   },
   "Prepare": {
     "title": "Préparation",
-    "placeholder": "Préparez-vous au défi du jour.",
-    "recapEyebrow": "Votre défi",
+    "placeholder": "Prépare-toi au défi du jour.",
+    "recapEyebrow": "Ton défi",
     "situationTitle": "La situation",
     "keywordsTitle": "Les mots clés",
     "sentenceTitle": "La phrase",
-    "replyTitle": "Ce qu'on va vous répondre",
+    "replyTitle": "Ce qu'on va te répondre",
     "tipsTitle": "Conseils",
     "register": {
       "INFORMAL": "Tutoiement (je)",
@@ -179,14 +179,14 @@
     "hesitant": "Hésitant",
     "missedIt": "Manqué",
     "noChance": "Pas eu l'occasion",
-    "storyTitle": "Votre récit",
+    "storyTitle": "Ton récit",
     "storyPlaceholder": "Que s'est-il passé ? (facultatif)",
     "wordsTitle": "Mots entendus",
     "wordsPlaceholder": "ex. dank je",
     "wordsAdd": "Ajouter un mot",
     "wordsRemove": "Retirer",
     "save": "Enregistrer dans mon journal",
-    "saveError": "Échec de l'enregistrement — réessayez.",
+    "saveError": "Échec de l'enregistrement — réessaie.",
     "savedChip": "Un pas enregistré",
     "savedAtEase": "Bien joué — c'était fluide.",
     "savedHesitant": "Tu l'as fait, hésitations comprises.",
@@ -197,7 +197,7 @@
   },
   "Journal": {
     "title": "Journal",
-    "intro": "Vos pas, depuis le premier jour.",
+    "intro": "Tes pas, depuis le premier jour.",
     "counter": "{attempts, plural, one {# tentative} other {# tentatives}} · {contexts, plural, one {# contexte} other {# contextes}}",
     "filtersLabel": "Filtrer les entrées",
     "groupThisWeek": "Cette semaine",
@@ -210,7 +210,7 @@
     "filterAll": "Toutes",
     "quickFiltersLabel": "Filtres rapides",
     "sheetTitle": "Filtres",
-    "sheetDescription": "Affinez vos pas.",
+    "sheetDescription": "Affine tes pas.",
     "sectionFeeling": "Ressenti",
     "sectionContext": "Contexte de vie",
     "sectionPeriod": "Période",
@@ -220,8 +220,8 @@
     "contentWords": "Avec des mots ajoutés",
     "reset": "Réinitialiser",
     "applyCount": "Appliquer ({count})",
-    "emptyTitle": "Votre journal vous attend",
-    "emptyBody": "Chaque pas franchi s'inscrit ici. Commencez par le défi du jour.",
+    "emptyTitle": "Ton journal t'attend",
+    "emptyBody": "Chaque pas franchi s'inscrit ici. Commence par le défi du jour.",
     "emptyCta": "Aller au défi du jour",
     "filteredEmpty": "Aucun pas ne correspond à ces filtres.",
     "clearFilters": "Effacer les filtres",
@@ -310,7 +310,7 @@
     "interface": "Langue de l'interface",
     "theme": "Thème",
     "identity": {
-      "stamp": "Votre carte",
+      "stamp": "Ta carte",
       "member": "Membre Stap",
       "namelessFallback": "Membre",
       "levelLine": "Niveau {level} · Interface en {language}",
@@ -334,34 +334,34 @@
       "v2": {
         "title": "Bientôt en v2",
         "subtitle": "Cet écran n'est pas encore prêt.",
-        "body": "L'historique complet du rythme et le récap saisonnier arrivent dans une version ultérieure. Votre carte et vos réglages ci-dessous sont déjà actifs.",
+        "body": "L'historique complet du rythme et le récap saisonnier arrivent dans une version ultérieure. Ta carte et tes réglages ci-dessous sont déjà actifs.",
         "dismiss": "Compris"
       }
     },
     "setup": {
       "title": "Mes réglages",
       "levelLabel": "Niveau de néerlandais",
-      "levelTitle": "Votre niveau de néerlandais",
+      "levelTitle": "Ton niveau de néerlandais",
       "contextsLabel": "Contextes de vie",
-      "contextsTitle": "Vos contextes de vie",
+      "contextsTitle": "Tes contextes de vie",
       "frequencyLabel": "Rythme des défis",
-      "frequencyTitle": "Votre rythme",
+      "frequencyTitle": "Ton rythme",
       "languageLabel": "Langue de l'interface",
       "languageTitle": "Langue de l'interface",
       "languageSubtitle": "La langue dans laquelle Stap s'affiche.",
-      "languageNote": "À la confirmation, l'app se recharge dans la nouvelle langue. Votre rythme, votre journal et vos réglages sont inchangés.",
+      "languageNote": "À la confirmation, l'app se recharge dans la nouvelle langue. Ton rythme, ton journal et tes réglages sont inchangés.",
       "languageConfirm": "Changer de langue",
       "notSet": "Non défini",
       "save": "Enregistrer",
       "saving": "Enregistrement…",
       "cancel": "Annuler",
       "saved": "Enregistré",
-      "saveError": "Échec de l'enregistrement. Veuillez réessayer."
+      "saveError": "Échec de l'enregistrement. Réessaie."
     },
     "preferences": {
       "title": "Préférences",
       "notifications": "Notifications",
-      "notificationsDesc": "Un petit rappel quotidien pour faire votre pas.",
+      "notificationsDesc": "Un petit rappel quotidien pour faire ton pas.",
       "notificationsDescTime": "Un petit rappel quotidien {when}.",
       "sound": "Son & audio",
       "soundDesc": "Jouer la prononciation et les sons des jeux.",
@@ -376,25 +376,25 @@
       "title": "Compte",
       "email": "E-mail",
       "export": "Exporter mes données",
-      "exportDesc": "Téléchargez votre journal et votre progression en JSON.",
+      "exportDesc": "Télécharge ton journal et ta progression en JSON.",
       "exporting": "Préparation du fichier…",
-      "exportError": "Échec de l'export. Veuillez réessayer.",
+      "exportError": "Échec de l'export. Réessaie.",
       "signOut": "Se déconnecter",
       "delete": {
         "row": "Supprimer mon compte",
         "title": "Supprimer mon compte",
         "subtitle": "Cette action est définitive.",
         "pill": "Action irréversible",
-        "lossIntro": "Supprimer votre compte efface définitivement :",
-        "loss1": "votre journal et toutes ses notes",
-        "loss2": "votre rythme hebdomadaire et votre progression",
-        "loss3": "vos réglages et préférences",
-        "confirmLabel": "Tapez {word} pour confirmer",
+        "lossIntro": "Supprimer ton compte efface définitivement :",
+        "loss1": "ton journal et toutes ses notes",
+        "loss2": "ton rythme hebdomadaire et ta progression",
+        "loss3": "tes réglages et préférences",
+        "confirmLabel": "Tape {word} pour confirmer",
         "word": "SUPPRIMER",
         "confirm": "Supprimer définitivement",
         "deleting": "Suppression…",
         "cancel": "Annuler",
-        "error": "Nous n'avons pas pu supprimer votre compte. Rien n'a été modifié — réessayez."
+        "error": "Nous n'avons pas pu supprimer ton compte. Rien n'a été modifié — réessaie."
       }
     },
     "footer": {
@@ -412,74 +412,74 @@
     "backToProfile": "Retour au profil",
     "backToStart": "Retour à l'accueil",
     "updated": "Dernière mise à jour le {date}",
-    "contactLine": "Une question sur tout ça ? Écrivez à {email}.",
+    "contactLine": "Une question sur tout ça ? Écris à {email}.",
     "terms": {
       "title": "Conditions d'utilisation",
-      "intro": "Stap est un projet personnel et non commercial réalisé par {publisher}. Ces conditions disent ce que vous pouvez en attendre, et ce qu'il attend de vous. Elles sont courtes volontairement.",
+      "intro": "Stap est un projet personnel et non commercial réalisé par {publisher}. Ces conditions disent ce que tu peux en attendre, et ce qu'il attend de toi. Elles sont courtes volontairement.",
       "sections": [
         {
           "heading": "Ce qu'est Stap",
           "paragraphs": [
-            "Stap vous donne chaque jour une phrase néerlandaise à dire pour de vrai à quelqu'un, avec la situation à guetter et ce que votre interlocuteur risque de répondre. C'est un projet à côté, gratuit, sans société derrière et sans rien à vendre.",
-            "Ce n'est pas une formation certifiante et cela ne délivre aucun diplôme. Considérez-le comme de l'entraînement, pas comme un enseignement sur lequel vous appuyer."
+            "Stap te donne chaque jour une phrase néerlandaise à dire pour de vrai à quelqu'un, avec la situation à guetter et ce que ton interlocuteur risque de répondre. C'est un projet à côté, gratuit, sans société derrière et sans rien à vendre.",
+            "Ce n'est pas une formation certifiante et cela ne délivre aucun diplôme. Considère-le comme de l'entraînement, pas comme un enseignement sur lequel t'appuyer."
           ]
         },
         {
-          "heading": "Votre compte",
+          "heading": "Ton compte",
           "paragraphs": [
-            "Vous vous connectez par un lien envoyé à votre adresse e-mail — aucun mot de passe à choisir ni à perdre. Gardez l'accès à cette boîte mail : c'est le seul chemin de retour vers votre compte.",
-            "Un compte par adresse e-mail. Ce qui se passe sous votre compte relève de votre responsabilité."
+            "Tu te connectes par un lien envoyé à ton adresse e-mail — aucun mot de passe à choisir ni à perdre. Garde l'accès à cette boîte mail : c'est le seul chemin de retour vers ton compte.",
+            "Un compte par adresse e-mail. Ce qui se passe sous ton compte relève de ta responsabilité."
           ]
         },
         {
-          "heading": "Ce que vous écrivez vous appartient",
+          "heading": "Ce que tu écris t'appartient",
           "paragraphs": [
-            "Vos entrées de journal, les mots que vous notez avoir entendus et ce que vous avez ressenti sur un défi vous appartiennent. Ils ne sont jamais publiés, vendus, partagés, ni utilisés pour entraîner quoi que ce soit.",
+            "Tes entrées de journal, les mots que tu notes avoir entendus et ce que tu as ressenti sur un défi t'appartiennent. Ils ne sont jamais publiés, vendus, partagés, ni utilisés pour entraîner quoi que ce soit.",
             "{publisher} peut techniquement y accéder en tant qu'exploitant de la base de données, et ne les lit pas."
           ]
         },
         {
           "heading": "Un usage raisonnable",
           "paragraphs": [
-            "N'essayez pas de casser l'application, de la surcharger, d'atteindre les données d'autrui ou de créer des comptes automatiquement. L'accès peut être suspendu le cas échéant. Il n'y a pas d'équipe de modération ici : la règle est simplement la bonne foi."
+            "N'essaie pas de casser l'application, de la surcharger, d'atteindre les données d'autrui ou de créer des comptes automatiquement. L'accès peut être suspendu le cas échéant. Il n'y a pas d'équipe de modération ici : la règle est simplement la bonne foi."
           ]
         },
         {
           "heading": "Le catalogue",
           "paragraphs": [
-            "Les phrases néerlandaises, leurs traductions, les indications de prononciation et les notes pédagogiques ont été écrites pour Stap et appartiennent à {publisher}. Servez-vous-en pour apprendre autant que vous voulez ; ne les republiez pas comme jeu de données ou comme produit à vous."
+            "Les phrases néerlandaises, leurs traductions, les indications de prononciation et les notes pédagogiques ont été écrites pour Stap et appartiennent à {publisher}. Sers-t'en pour apprendre autant que tu veux ; ne les republie pas comme jeu de données ou comme produit à toi."
           ]
         },
         {
           "heading": "Aucune garantie",
           "paragraphs": [
             "Stap est fourni en l'état, et selon disponibilité. Il est maintenu sur du temps libre : il peut être indisponible, il peut perdre des données, et il peut changer ou s'arrêter à tout moment, sans préavis ni compensation.",
-            "N'en faites pas l'unique refuge de quelque chose que vous seriez triste de perdre. Votre profil a un bouton d'export ; utilisez-le."
+            "N'en fais pas l'unique refuge de quelque chose que tu serais triste de perdre. Ton profil a un bouton d'export ; utilise-le."
           ]
         },
         {
           "heading": "Y mettre fin",
           "paragraphs": [
-            "Vous pouvez supprimer votre compte depuis votre profil à tout moment. La suppression est immédiate et irréversible : tout part d'un coup, et rien ne peut être restauré.",
+            "Tu peux supprimer ton compte depuis ton profil à tout moment. La suppression est immédiate et irréversible : tout part d'un coup, et rien ne peut être restauré.",
             "{publisher} peut de la même façon cesser de faire tourner Stap, avec autant de préavis que raisonnablement possible."
           ]
         },
         {
           "heading": "Responsabilité",
           "paragraphs": [
-            "Dans la mesure où le droit néerlandais le permet, {publisher} n'est pas responsable des dommages résultant de l'utilisation de Stap ou de son indisponibilité. Rien ici ne limite la responsabilité en cas d'intention ou de faute lourde, et rien ici n'affecte vos droits impératifs de consommateur."
+            "Dans la mesure où le droit néerlandais le permet, {publisher} n'est pas responsable des dommages résultant de l'utilisation de Stap ou de son indisponibilité. Rien ici ne limite la responsabilité en cas d'intention ou de faute lourde, et rien ici n'affecte tes droits impératifs de consommateur."
           ]
         },
         {
           "heading": "Modification de ces conditions",
           "paragraphs": [
-            "Ces conditions peuvent évoluer. Les changements substantiels seront annoncés dans l'application, et la date ci-dessus vous dit quand elles ont été touchées pour la dernière fois."
+            "Ces conditions peuvent évoluer. Les changements substantiels seront annoncés dans l'application, et la date ci-dessus te dit quand elles ont été touchées pour la dernière fois."
           ]
         },
         {
           "heading": "Droit applicable",
           "paragraphs": [
-            "Le droit néerlandais s'applique. Les litiges relèvent du tribunal compétent aux Pays-Bas, sauf si le droit de la consommation vous en ouvre un autre."
+            "Le droit néerlandais s'applique. Les litiges relèvent du tribunal compétent aux Pays-Bas, sauf si le droit de la consommation t'en ouvre un autre."
           ]
         }
       ]
@@ -491,44 +491,44 @@
         {
           "heading": "Qui est responsable",
           "paragraphs": [
-            "{publisher} décide de ce qui est collecté et pourquoi, et est le responsable de traitement au sens du RGPD. Vous pouvez le joindre à {contactEmail}."
+            "{publisher} décide de ce qui est collecté et pourquoi, et est le responsable de traitement au sens du RGPD. Tu peux le joindre à {contactEmail}."
           ]
         },
         {
           "heading": "Ce qui est collecté",
           "paragraphs": [
-            "Tout vient de vous — soit parce que vous l'avez saisi, soit parce que vous avez utilisé l'application :"
+            "Tout vient de toi — soit parce que tu l'as saisi, soit parce que tu as utilisé l'application :"
           ],
           "bullets": [
-            "votre adresse e-mail, qui est le seul moyen de vous connecter",
-            "le prénom que vous donnez pendant l'accueil",
-            "vos réponses d'accueil : votre niveau, votre rythme, votre heure de rappel et les contextes de vie choisis",
-            "la langue de l'interface, et vos préférences de son et de notifications",
-            "vos défis quotidiens, le fait de les avoir faits ou non, et ce que vous avez dit ressentir",
-            "votre journal : le texte que vous écrivez, et les mots que vous notez avoir entendus",
-            "quelles phrases vous avez rencontrées et combien de fois, pour espacer les révisions",
-            "quels jours vous avez été actif, et quel mini-jeu vous avez joué quel jour",
-            "si vous activez les rappels : un abonnement push par appareil — une adresse fournie par votre navigateur, et les clés nécessaires pour lui chiffrer une notification"
+            "ton adresse e-mail, qui est le seul moyen de te connecter",
+            "le prénom que tu donnes pendant l'accueil",
+            "tes réponses d'accueil : ton niveau, ton rythme, ton heure de rappel et les contextes de vie choisis",
+            "la langue de l'interface, et tes préférences de son et de notifications",
+            "tes défis quotidiens, le fait de les avoir faits ou non, et ce que tu as dit ressentir",
+            "ton journal : le texte que tu écris, et les mots que tu notes avoir entendus",
+            "quelles phrases tu as rencontrées et combien de fois, pour espacer les révisions",
+            "quels jours tu as été actif, et quel mini-jeu tu as joué quel jour",
+            "si tu actives les rappels : un abonnement push par appareil — une adresse fournie par ton navigateur, et les clés nécessaires pour lui chiffrer une notification"
           ]
         },
         {
           "heading": "Ce qui n'est pas collecté",
           "paragraphs": [
-            "Aucune donnée de paiement, puisque rien n'est jamais payé. Ni localisation, ni contacts, ni photos, ni carnet d'adresses, ni empreinte d'appareil. Rien de ce que vous faites n'est profilé à des fins publicitaires, puisqu'il n'y a pas de publicité."
+            "Aucune donnée de paiement, puisque rien n'est jamais payé. Ni localisation, ni contacts, ni photos, ni carnet d'adresses, ni empreinte d'appareil. Rien de ce que tu fais n'est profilé à des fins publicitaires, puisqu'il n'y a pas de publicité."
           ]
         },
         {
           "heading": "Pourquoi, et sur quelle base",
           "paragraphs": [
-            "Tout ce qui précède existe pour faire fonctionner le service auquel vous vous êtes inscrit. C'est la base contractuelle de l'article 6(1)(b) du RGPD.",
-            "Les rappels push font exception : ils reposent sur votre consentement, article 6(1)(a). Désactiver l'interrupteur de notifications dans votre profil le retire, et l'abonnement est supprimé."
+            "Tout ce qui précède existe pour faire fonctionner le service auquel tu t'es inscrit. C'est la base contractuelle de l'article 6(1)(b) du RGPD.",
+            "Les rappels push font exception : ils reposent sur ton consentement, article 6(1)(a). Désactiver l'interrupteur de notifications dans ton profil le retire, et l'abonnement est supprimé."
           ]
         },
         {
-          "heading": "Cookies, et ce qui reste sur votre appareil",
+          "heading": "Cookies, et ce qui reste sur ton appareil",
           "paragraphs": [
-            "Stap dépose deux cookies, strictement nécessaires tous les deux : l'un vous garde connecté, l'autre retient la langue de votre interface. Il n'y a pas de bandeau cookies parce qu'il n'y a rien d'optionnel à accepter.",
-            "Votre navigateur conserve aussi votre thème, vos préférences et le mini-jeu joué aujourd'hui. Cela reste sur votre appareil et n'est envoyé nulle part."
+            "Stap dépose deux cookies, strictement nécessaires tous les deux : l'un te garde connecté, l'autre retient la langue de ton interface. Il n'y a pas de bandeau cookies parce qu'il n'y a rien d'optionnel à accepter.",
+            "Ton navigateur conserve aussi ton thème, tes préférences et le mini-jeu joué aujourd'hui. Cela reste sur ton appareil et n'est envoyé nulle part."
           ]
         },
         {
@@ -537,37 +537,37 @@
             "Trois acteurs, chacun parce que l'application ne peut pas tourner sans eux :"
           ],
           "bullets": [
-            "Supabase — la base de données et le système de connexion. Vos données se trouvent dans un projet situé à {dbRegion}.",
-            "Vercel — héberge l'application et exécute son code serveur. Vos requêtes transitent par leur infrastructure ; rien de vous n'y est conservé au-delà de ce qu'un serveur web journalise ordinairement.",
-            "Le service push de votre navigateur (Google, Mozilla ou Apple selon le navigateur) — uniquement si vous activez les rappels, et il ne reçoit jamais qu'une notification chiffrée et l'adresse où la livrer."
+            "Supabase — la base de données et le système de connexion. Tes données se trouvent dans un projet situé à {dbRegion}.",
+            "Vercel — héberge l'application et exécute son code serveur. Tes requêtes transitent par leur infrastructure ; rien de toi n'y est conservé au-delà de ce qu'un serveur web journalise ordinairement.",
+            "Le service push de ton navigateur (Google, Mozilla ou Apple selon le navigateur) — uniquement si tu actives les rappels, et il ne reçoit jamais qu'une notification chiffrée et l'adresse où la livrer."
           ]
         },
         {
           "heading": "Rien n'est partagé au-delà",
           "paragraphs": [
-            "Vos données ne sont jamais vendues, jamais utilisées à des fins publicitaires, jamais remises à qui que ce soit pour ses propres finalités, et jamais utilisées pour entraîner un modèle."
+            "Tes données ne sont jamais vendues, jamais utilisées à des fins publicitaires, jamais remises à qui que ce soit pour ses propres finalités, et jamais utilisées pour entraîner un modèle."
           ]
         },
         {
           "heading": "Combien de temps c'est conservé",
           "paragraphs": [
-            "Aussi longtemps que votre compte existe. Supprimer votre compte depuis votre profil efface tout d'un coup — journal, historique, vocabulaire, préférences, abonnements push, et le compte lui-même.",
-            "Cette suppression est immédiate et irréversible. Il n'y a ni délai de grâce ni copie mise de côté pour restauration : exportez d'abord si vous voulez garder quoi que ce soit."
+            "Aussi longtemps que ton compte existe. Supprimer ton compte depuis ton profil efface tout d'un coup — journal, historique, vocabulaire, préférences, abonnements push, et le compte lui-même.",
+            "Cette suppression est immédiate et irréversible. Il n'y a ni délai de grâce ni copie mise de côté pour restauration : exporte d'abord si tu veux garder quoi que ce soit."
           ]
         },
         {
-          "heading": "Vos droits",
+          "heading": "Tes droits",
           "paragraphs": [
-            "Le RGPD vous donne un droit d'accès, de rectification, d'effacement, de portabilité et de limitation, et un droit d'opposition au traitement.",
-            "Deux d'entre eux sont des boutons plutôt que des demandes : votre profil contient « Exporter mes données », qui vous remet tout le compte en JSON, et « Supprimer mon compte », qui l'efface sur-le-champ. Pour le reste, écrivez à {contactEmail}.",
-            "Si vous estimez que vos données sont mal traitées, vous pouvez saisir l'autorité de contrôle néerlandaise, l'Autoriteit Persoonsgegevens (autoriteitpersoonsgegevens.nl)."
+            "Le RGPD te donne un droit d'accès, de rectification, d'effacement, de portabilité et de limitation, et un droit d'opposition au traitement.",
+            "Deux d'entre eux sont des boutons plutôt que des demandes : ton profil contient « Exporter mes données », qui te remet tout le compte en JSON, et « Supprimer mon compte », qui l'efface sur-le-champ. Pour le reste, écris à {contactEmail}.",
+            "Si tu estimes que tes données sont mal traitées, tu peux saisir l'autorité de contrôle néerlandaise, l'Autoriteit Persoonsgegevens (autoriteitpersoonsgegevens.nl)."
           ]
         },
         {
           "heading": "Sécurité",
           "paragraphs": [
             "Le trafic passe en HTTPS. La connexion est sans mot de passe, donc il n'y a aucun mot de passe à fuiter. L'accès à la base est restreint à l'application, et la sécurité au niveau des lignes fait qu'une session connectée n'atteint que ses propres lignes.",
-            "Cela dit, c'est un projet personnel maintenu par une seule personne. Jugez-le en conséquence, et gardez votre propre copie de ce qui compte — le bouton d'export est là exactement pour ça."
+            "Cela dit, c'est un projet personnel maintenu par une seule personne. Juge-le en conséquence, et garde ta propre copie de ce qui compte — le bouton d'export est là exactement pour ça."
           ]
         },
         {
@@ -611,7 +611,7 @@
         {
           "heading": "Signaler quelque chose",
           "paragraphs": [
-            "Un problème de sécurité, une erreur dans le catalogue ou une demande relative aux données — tout va au même endroit : {contactEmail}. C'est une seule personne qui lit, alors soyez précis."
+            "Un problème de sécurité, une erreur dans le catalogue ou une demande relative aux données — tout va au même endroit : {contactEmail}. C'est une seule personne qui lit, alors sois précis."
           ]
         }
       ]
@@ -622,7 +622,7 @@
   },
   "Error": {
     "title": "Quelque chose a glissé",
-    "body": "Impossible de charger cette partie de Stap. Réessayez.",
+    "body": "Impossible de charger cette partie de Stap. Réessaie.",
     "retry": "Réessayer"
   },
   "NotFound": {
@@ -633,22 +633,21 @@
   "Offline": {
     "kicker": "Stap",
     "title": "Hors ligne",
-    "body": "Pas de connexion internet. Reconnectez-vous pour continuer à apprendre."
+    "body": "Pas de connexion internet. Reconnecte-toi pour continuer à apprendre."
   },
   "Push": {
-    "reminderTitle": "Votre pas du jour",
-    "reminderBody": "Un petit défi en néerlandais vous attend."
+    "reminderTitle": "Ton pas du jour",
+    "reminderBody": "Un petit défi en néerlandais t'attend."
   },
   "Common": {
     "close": "Fermer"
   },
   "Native": {
-    "notOnboarded": "Termine d'abord la configuration de ton compte sur l'app web.",
     "where": "Où : {context}",
     "listen": "Écouter",
     "reminder": {
-      "title": "Rappel quotidien",
-      "on": "Activé — tous les jours à {time}.",
+      "title": "Rappel",
+      "on": "{days, select, weekly {Activé — lundi, mercredi et vendredi à {time}.} other {Activé — tous les jours à {time}.}}",
       "off": "Désactivé. Stap peut te le rappeler à l'heure choisie.",
       "enable": "Me rappeler à {time}",
       "disable": "Désactiver",
@@ -657,6 +656,23 @@
     },
     "profile": {
       "placeholder": "Tes réglages arriveront ici bientôt."
+    },
+    "onboarding": {
+      "newHere": "Nouveau sur Stap ?",
+      "createAccount": "Créer mon compte",
+      "resumeTitle": "Ton compte est presque prêt",
+      "resumeBody": "Quelques questions et ta première phrase t'attend.",
+      "ownPaceDesc": "Quand ça t'arrange. Un pas par semaine, c'est l'objectif.",
+      "reminderHelper": "Stap envoie une notification à cette heure-là. C'est ce qui fait passer une phrase de l'écran à la vraie vie.",
+      "remindersTitle": "Ton rappel",
+      "remindersWhen": "{frequency, select, DAILY {Chaque jour} THREE_PER_WEEK {Lundi, mercredi et vendredi} other {}} à {time}, Stap te rappelle la phrase du jour.",
+      "remindersWhy": "Le pas se fait dehors, avec une vraie personne, pas dans l'app. Un rappel au bon moment, c'est ce qui le fait arriver.",
+      "remindersAsk": "Ton téléphone va ensuite demander si Stap peut envoyer des notifications.",
+      "remindersNone": "Pas de rappel quotidien pour l'instant. Tu pourras en activer un depuis ton profil quand tu voudras.",
+      "finishWithReminder": "Me le rappeler et commencer",
+      "finish": "C'est parti",
+      "signedInAs": "Connecté avec {email}",
+      "reminderTitle": "Heure du rappel"
     }
   }
 }

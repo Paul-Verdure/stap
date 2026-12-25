@@ -5,9 +5,10 @@ import { useTranslations } from "use-intl";
 import {
   cancelReminder,
   ensurePermission,
-  getScheduledReminderTime,
+  getScheduledReminder,
   scheduleDailyReminder,
   scheduleTestReminder,
+  type ScheduledReminder,
 } from "@/lib/reminder";
 import { Body, Card, Cta, ErrorText, Eyebrow, colors } from "@/ui";
 
@@ -18,12 +19,12 @@ import { Body, Card, Cta, ErrorText, Eyebrow, colors } from "@/ui";
  */
 export function ReminderCard({ slot }: { slot: string }) {
   const t = useTranslations();
-  const [scheduled, setScheduled] = useState<string | null>(null);
+  const [scheduled, setScheduled] = useState<ScheduledReminder | null>(null);
   const [denied, setDenied] = useState(false);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    void getScheduledReminderTime().then(setScheduled);
+    void getScheduledReminder().then(setScheduled);
   }, []);
 
   const content = { title: t("Push.reminderTitle"), body: t("Push.reminderBody") };
@@ -34,7 +35,7 @@ export function ReminderCard({ slot }: { slot: string }) {
     setDenied(!ok);
     if (ok) {
       await scheduleDailyReminder(slot, content);
-      setScheduled(slot);
+      setScheduled({ time: slot, weekly: false });
     }
     setBusy(false);
   }
@@ -53,7 +54,10 @@ export function ReminderCard({ slot }: { slot: string }) {
     <Card style={scheduled ? undefined : styles.off}>
       <Eyebrow>{t("Native.reminder.title")}</Eyebrow>
       <Body>
-        {scheduled ? t("Native.reminder.on", { time: scheduled }) : t("Native.reminder.off")}
+        {scheduled ? t("Native.reminder.on", {
+              time: scheduled.time,
+              days: scheduled.weekly ? "weekly" : "daily",
+            }) : t("Native.reminder.off")}
       </Body>
       {denied && <ErrorText>{t("Native.reminder.denied")}</ErrorText>}
       {scheduled ? (

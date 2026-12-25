@@ -1,3 +1,5 @@
+import type { DutchLevel, Frequency } from "@stap/core/onboarding";
+
 import type { Locale } from "@/i18n/routing";
 
 /* ===========================================================================
@@ -9,35 +11,21 @@ import type { Locale } from "@/i18n/routing";
    round-trip, then persisted once a session exists (step 6).
 =========================================================================== */
 
-export type DutchLevel = "A0" | "A1" | "A2" | "B1" | "B2";
-export type Frequency = "DAILY" | "THREE_PER_WEEK" | "OWN_PACE";
-
-/* Shared option sets — single source of truth for the onboarding flow, the
-   Profile "My setup" editors, and the server-side write validation. */
-export const LEVELS: DutchLevel[] = ["A0", "A1", "A2", "B1", "B2"];
-export const FREQUENCIES: Frequency[] = ["DAILY", "THREE_PER_WEEK", "OWN_PACE"];
-/* Reminder slots.
-
-   These are LOCAL wall-clock times, read in the user's own `timezone` (see
-   lib/timezone.ts). The sender converts per user with `AT TIME ZONE`, so the
-   value is a time the UI can name honestly in both halves of the DST year —
-   which it could not while a slot was secretly the UTC hour a cron fired at.
-
-   Nothing outside this file depends on the numbers any more: vercel.json fires
-   the sender every hour and lib/reminders.ts decides who is due. A fourth slot
-   would be a one-line change here plus its copy. */
-export const REMINDER_SLOTS = ["08:00", "12:00", "18:00"] as const;
-
-export type ReminderSlot = (typeof REMINDER_SLOTS)[number];
-
-/** Time-of-day key each slot is presented as. Drives the message catalog. */
-export const REMINDER_SLOT_KEYS: Record<ReminderSlot, string> = {
-  "08:00": "morning",
-  "12:00": "midday",
-  "18:00": "evening",
-};
-
-export const MAX_CONTEXTS = 4;
+/* The option sets themselves (levels, frequencies, reminder slots, the
+   context cap) live in @stap/core/onboarding, shared with the native app.
+   Re-exported here so the web keeps a single import path. */
+export {
+  DEFAULT_REMINDER,
+  FREQUENCIES,
+  LEVELS,
+  MAX_CONTEXTS,
+  REMINDER_SLOTS,
+  REMINDER_SLOT_KEYS,
+  WEEKLY_TARGET,
+  type DutchLevel,
+  type Frequency,
+  type ReminderSlot,
+} from "@stap/core/onboarding";
 
 export type OnboardingState = {
   /** Current screen, 0–6. */

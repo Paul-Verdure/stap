@@ -21,6 +21,7 @@ const STATUS: Record<ApiErrorCode, number> = {
   unauthorized: 401,
   invalid_input: 400,
   not_onboarded: 409,
+  already_onboarded: 409,
   internal_error: 500,
 };
 
@@ -42,11 +43,23 @@ export type ApiUser = { id: string };
 export function apiRoute(
   handler: (request: Request, user: ApiUser) => Promise<Response>,
 ): (request: Request) => Promise<Response> {
+  return publicRoute(async (request) => {
+    const user = await getBearerUser(request);
+    if (!user) return apiError("unauthorized");
+    return handler(request, user);
+  });
+}
+
+/**
+ * Same error contract, no authentication: only for data that is the same for
+ * everyone and needed before an account exists (the onboarding catalog).
+ */
+export function publicRoute(
+  handler: (request: Request) => Promise<Response>,
+): (request: Request) => Promise<Response> {
   return async (request) => {
     try {
-      const user = await getBearerUser(request);
-      if (!user) return apiError("unauthorized");
-      return await handler(request, user);
+      return await handler(request);
     } catch (error) {
       if (error instanceof ApiError) return apiError(error.code);
       console.error(`${request.method} ${new URL(request.url).pathname}:`, error);

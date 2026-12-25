@@ -14,6 +14,10 @@ export const colors = {
   heroBg: "#1A1A1A",
   heroFg: "#F5F0E8",
   heroMuted: "#8A857D",
+  // Selection is the page inverted (web `surface-selected`), never the hero.
+  selectedBg: "#1A1A1A",
+  selectedFg: "#F5F0E8",
+  selectedMuted: "#8A857D",
 } as const;
 
 export const radius = { sm: 6, md: 12, lg: 16, xl: 28 } as const;

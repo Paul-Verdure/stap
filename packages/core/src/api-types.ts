@@ -8,6 +8,7 @@
 =========================================================================== */
 
 import type { Locale } from "./locales";
+import type { DutchLevel, Frequency } from "./onboarding";
 
 /**
  * Every /api/v1 error body. `code` is a stable snake_case identifier the client
@@ -20,6 +21,11 @@ export type ApiErrorCode =
   | "unauthorized"
   /** Authenticated, but onboarding is not finished: no profile yet. 409. */
   | "not_onboarded"
+  /**
+   * Onboarding was already finished for this account: the answers are not
+   * written again, so an existing profile is never overwritten. 409.
+   */
+  | "already_onboarded"
   /** The request body or query failed validation. 400. */
   | "invalid_input"
   /** Anything unexpected on the server. 500. */
@@ -63,4 +69,40 @@ export type TodayPhrase = {
   audioUrl: string | null;
   /** The likely answer from the other person, when the catalog has one. */
   reply: { nl: string; meaning: string | null; audioUrl: string | null } | null;
+};
+
+/**
+ * POST /api/v1/onboarding — the answers collected by the native onboarding,
+ * sent once the emailed code has signed the user in. Writing them is what
+ * turns the fresh identity into a profile (`GET /today` stops answering 409).
+ */
+export type OnboardingRequest = {
+  /** First name the app greets the user with. Trimmed, 1–50 characters. */
+  displayName: string;
+  /** Interface language picked on the first screen. */
+  locale: Locale;
+  level: DutchLevel;
+  /** Life-context slugs from `GET /life-contexts`, 1 to 4, no duplicates. */
+  contexts: string[];
+  frequency: Frequency;
+  /**
+   * Local "HH:mm" reminder slot ("08:00", "12:00" or "18:00"), or null for
+   * none. Must be null for OWN_PACE, which has no daily reminder (ADR 0007).
+   */
+  reminderTime: string | null;
+  /** IANA zone of the device, e.g. "Europe/Amsterdam". */
+  timezone: string;
+  /** What the OS answered to the notification permission ask. */
+  notificationsEnabled: boolean;
+};
+
+/** POST /api/v1/onboarding success body. */
+export type OnboardingResponse = { onboarded: true };
+
+/**
+ * GET /api/v1/life-contexts — the catalog the onboarding offers, localized.
+ * Public: the native flow shows it before the account exists.
+ */
+export type LifeContextsResponse = {
+  contexts: { slug: string; name: string }[];
 };

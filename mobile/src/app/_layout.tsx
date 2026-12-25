@@ -1,14 +1,17 @@
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from "@expo-google-fonts/inter";
 import { Syne_600SemiBold, Syne_700Bold } from "@expo-google-fonts/syne";
-import { QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 
+import { isApiError } from "@/lib/api";
 import { AuthProvider, useSession } from "@/lib/auth";
 import { I18nProvider } from "@/lib/i18n";
+import { OnboardingProvider, useOnboarding } from "@/lib/onboarding";
+import { todayQuery } from "@/lib/queries";
 import { queryClient } from "@/lib/query-client";
 import { colors } from "@/ui";
 
@@ -20,16 +23,25 @@ export default function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        <I18nProvider>
-          <StatusBar style="dark" />
-          <AuthGate />
-        </I18nProvider>
+        <OnboardingProvider>
+          <I18nProvider>
+            <StatusBar style="dark" />
+            <AuthGate />
+          </I18nProvider>
+        </OnboardingProvider>
       </AuthProvider>
     </QueryClientProvider>
   );
 }
 
-/** Signed-in users see the tabs, everyone else the (auth) group. */
+/**
+ * Which part of the app a user may see:
+ * - signed out: sign-in, and onboarding (which creates the account);
+ * - signed in without a profile (/today answers 409): onboarding only;
+ * - signed in with a profile: the tabs.
+ * While a sign-up completes (`finishing`), onboarding stays up although a
+ * session already exists, until its answers are written.
+ */
 function AuthGate() {
   const [fontsLoaded] = useFonts({
     Syne_600SemiBold,
@@ -39,7 +51,14 @@ function AuthGate() {
     Inter_600SemiBold,
   });
   const { session, loading } = useSession();
-  const ready = fontsLoaded && !loading;
+  const { finishing, hydrated } = useOnboarding();
+  // Shares the Today screen's cache entry: no extra request.
+  const today = useQuery({ ...todayQuery(), enabled: !!session });
+  const needsOnboarding = !!session && isApiError(today.error, "not_onboarded");
+  // On a cold start with a stored session, wait for /today's answer so the
+  // first screen is the right one (tabs or onboarding).
+  const checking = !!session && !finishing && today.isPending;
+  const ready = fontsLoaded && !loading && hydrated && !checking;
 
   useEffect(() => {
     if (ready) void SplashScreen.hideAsync();
@@ -51,11 +70,14 @@ function AuthGate() {
     <Stack
       screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}
     >
-      <Stack.Protected guard={!!session}>
+      <Stack.Protected guard={!!session && !needsOnboarding && !finishing}>
         <Stack.Screen name="(tabs)" />
       </Stack.Protected>
-      <Stack.Protected guard={!session}>
+      <Stack.Protected guard={!session && !finishing}>
         <Stack.Screen name="(auth)" />
+      </Stack.Protected>
+      <Stack.Protected guard={!session || needsOnboarding || finishing}>
+        <Stack.Screen name="onboarding" />
       </Stack.Protected>
     </Stack>
   );

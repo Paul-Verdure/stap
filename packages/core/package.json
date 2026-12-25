@@ -10,6 +10,7 @@
     "./locales": "./src/locales.ts",
     "./challenge-config": "./src/challenge-config.ts",
     "./api-types": "./src/api-types.ts",
+    "./onboarding": "./src/onboarding.ts",
     "./messages/en.json": "./messages/en.json",
     "./messages/fr.json": "./messages/fr.json"
   }

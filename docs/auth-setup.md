@@ -76,7 +76,7 @@ whole difference between a two-app round trip and a glance.
 Subject line (both templates):
 
 ```
-{{ .Token }} — your Stap sign-in code · votre code de connexion Stap
+{{ .Token }} — your Stap sign-in code · ton code de connexion Stap
 ```
 
 ```html
@@ -107,9 +107,9 @@ Subject line (both templates):
 
   <hr style="border: none; border-top: 1px solid #e8e4dc; margin: 28px 0;" />
 
-  <h1 style="font-size: 22px; margin: 0 0 8px;">Votre code de connexion</h1>
+  <h1 style="font-size: 22px; margin: 0 0 8px;">Ton code de connexion</h1>
   <p style="font-size: 15px; line-height: 1.6; color: #5a5650; margin: 0 0 16px;">
-    Saisissez-le dans Stap. Aucun mot de passe, rien à retenir — juste un pas.
+    Saisis-le dans Stap. Aucun mot de passe, rien à retenir — juste un pas.
   </p>
 
   <p style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 30px; font-weight: 700; letter-spacing: 4px; margin: 0 0 8px; padding: 14px 20px; border: 1.5px solid #1a1a1a; border-radius: 12px; display: inline-block;">
@@ -120,7 +120,7 @@ Subject line (both templates):
   </p>
 
   <p style="font-size: 15px; line-height: 1.6; color: #5a5650; margin: 0 0 12px;">
-    Sur ordinateur, ce lien vous connecte directement :
+    Sur ordinateur, ce lien te connecte directement :
   </p>
   <p style="margin: 0 0 28px;">
     <a href="{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email"
@@ -131,7 +131,7 @@ Subject line (both templates):
 
   <p style="font-size: 12px; color: #5a5650; margin: 24px 0 0;">
     If you didn't request this, you can safely ignore this email. ·
-    Si vous n'êtes pas à l'origine de cette demande, ignorez cet email.
+    Si tu n'es pas à l'origine de cette demande, ignore cet email.
   </p>
 </div>
 ```

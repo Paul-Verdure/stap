@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { ActivityIndicator, RefreshControl, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
-import { isApiError } from "@/lib/api";
 import { signOut } from "@/lib/auth";
 import { useRefreshOnFocus, useToday } from "@/lib/queries";
 import { Body, Card, Cta, Eyebrow, Nl, Screen, colors, fonts, radius, structural } from "@/ui";
@@ -33,10 +32,10 @@ export function TodayScreen() {
   }
 
   if (today.isError) {
-    const notOnboarded = isApiError(today.error, "not_onboarded");
+    // A 409 never reaches this screen: the auth gate routes it to onboarding.
     return (
       <Screen scroll={false} edges={["top"]}>
-        <Body>{notOnboarded ? t("Native.notOnboarded") : t("Error.body")}</Body>
+        <Body>{t("Error.body")}</Body>
         <Cta label={t("Error.retry")} onPress={() => void today.refetch()} loading={today.isFetching} />
         <Cta label={t("Profile.account.signOut")} variant="ghost" onPress={() => void signOut()} />
       </Screen>

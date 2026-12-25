@@ -17,6 +17,7 @@ export type ClientErrorCode = ApiErrorCode | "network_error";
 const SERVER_CODES: readonly ApiErrorCode[] = [
   "unauthorized",
   "not_onboarded",
+  "already_onboarded",
   "invalid_input",
   "internal_error",
 ];
@@ -43,10 +44,21 @@ function codeFromBody(body: unknown, status: number): ApiErrorCode {
   return status === 401 ? "unauthorized" : "internal_error";
 }
 
-export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const { data } = await supabase.auth.getSession();
-  const token = data.session?.access_token;
-  if (!token) throw new ApiError("unauthorized", 401);
+/**
+ * Call an /api/v1 endpoint. `auth: false` is only for the public ones (the
+ * onboarding catalog), which the app reads before an account exists.
+ */
+export async function apiFetch<T>(
+  path: string,
+  init: RequestInit = {},
+  { auth = true }: { auth?: boolean } = {},
+): Promise<T> {
+  let token: string | undefined;
+  if (auth) {
+    const { data } = await supabase.auth.getSession();
+    token = data.session?.access_token;
+    if (!token) throw new ApiError("unauthorized", 401);
+  }
 
   let res: Response;
   try {
@@ -56,7 +68,7 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
         Accept: "application/json",
         ...(init.body ? { "Content-Type": "application/json" } : null),
         ...init.headers,
-        Authorization: `Bearer ${token}`,
+        ...(token ? { Authorization: `Bearer ${token}` } : null),
       },
     });
   } catch {
