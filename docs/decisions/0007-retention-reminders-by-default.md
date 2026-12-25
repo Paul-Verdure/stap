@@ -98,6 +98,12 @@ open, so they work without a server.
 
 `OWN_PACE` users get no daily reminder by default, only the weekly nudge.
 
+**Amended 2026-12-25:** the 3 days apply to `DAILY`. For `THREE_PER_WEEK` the
+absence is **7 days** (comeback at D+7): with 3, every Friday-to-Monday gap
+would count as one. `OWN_PACE`, only expected weekly, counts as away after 14
+days, which only affects how easy the next challenge is. See `ABSENCE_DAYS` in
+`packages/core/src/reminders.ts`.
+
 ### 4. What success is measured by
 
 The primary indicator is **real-life steps per active user per week**
