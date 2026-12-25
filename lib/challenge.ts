@@ -7,8 +7,10 @@ import {
   REPEAT_WINDOW_DAYS,
   type Level,
 } from "@stap/core/challenge-config";
-import { dateOnlyUTC, hashToInt, isoDate, lastNDatesUTC, subDaysUTC } from "@stap/core/date";
+import { dateOnlyUTC, isoDate, lastNDatesUTC, subDaysUTC } from "@stap/core/date";
 import { db } from "@/lib/db";
+import type { Frequency } from "@/lib/onboarding";
+import { pickPhrase, type SelectionInput } from "@/lib/services/selection";
 import { localize } from "@stap/core/localize";
 
 /* ===========================================================================
@@ -17,10 +19,8 @@ import { localize } from "@stap/core/localize";
    Selection rule: eligible phrases sit in the user's LEVEL BAND (their level
    plus the one below, see bandLevels) AND share at least one of the user's
    life contexts. From that pool the day's phrase is picked deterministically
-   by hash(userId + date), after two guarded narrowings — phrases seen in the
-   last REPEAT_WINDOW_DAYS, then phrases sharing yesterday's theme. Each
-   narrowing is skipped if it would empty the pool, so selection always
-   returns something. Prisma connects as the table owner; every query is
+   by pickPhrase (lib/services/selection.ts), which also previews the coming
+   days for the native reminders. Prisma connects as the table owner; every query is
    scoped to the user's id.
 
    The band replaced an "at or below" rule in phase H. That rule made the
@@ -54,6 +54,7 @@ export type UserProfile = {
   displayName: string | null;
   uiLocale: "en" | "fr";
   level: Level;
+  frequency: Frequency;
   contextSlugs: string[];
 };
 
@@ -81,6 +82,7 @@ export async function loadUserProfile(userId: string): Promise<UserProfile | nul
       displayName: true,
       uiLocale: true,
       level: true,
+      frequency: true,
       lifeContexts: { select: { lifeContext: { select: { slug: true } } } },
     },
   });
@@ -91,76 +93,74 @@ export async function loadUserProfile(userId: string): Promise<UserProfile | nul
     displayName: row.displayName,
     uiLocale: row.uiLocale,
     level: row.level,
+    frequency: row.frequency ?? "DAILY",
     contextSlugs: row.lifeContexts.map((c) => c.lifeContext.slug),
   };
 }
 
-/**
- * Narrow `pool` by `keep`, unless that would empty it.
- *
- * Every filter in the selection chain is a preference, never a constraint: the
- * user must get a challenge today even when the catalog cannot honour all of
- * them at once.
- */
-function narrow<T>(pool: T[], keep: (item: T) => boolean): T[] {
-  const narrowed = pool.filter(keep);
-  return narrowed.length > 0 ? narrowed : pool;
+/** Everything the pick depends on, for any day from today on. */
+async function loadSelection(profile: UserProfile): Promise<SelectionInput> {
+  const { id: userId, level, contextSlugs, frequency } = profile;
+  const [eligible, history] = await Promise.all([
+    db.phrase.findMany({
+      where: {
+        level: { in: bandLevels(level) },
+        ...(contextSlugs.length
+          ? { lifeContexts: { some: { lifeContext: { slug: { in: contextSlugs } } } } }
+          : {}),
+      },
+      select: { id: true, level: true, themes: { select: { themeId: true } } },
+      orderBy: { id: "asc" }, // stable order for the deterministic pick
+    }),
+    // One row a day at most, so this many always cover the repeat window, and
+    // the first one is the last day the user opened Stap however long ago.
+    db.challenge.findMany({
+      where: { userId, date: { lte: dateOnlyUTC() } },
+      select: {
+        date: true,
+        phraseId: true,
+        phrase: { select: { themes: { select: { themeId: true } } } },
+      },
+      orderBy: { date: "desc" },
+      take: REPEAT_WINDOW_DAYS + 1,
+    }),
+  ]);
+  const themeIds = (themes: { themeId: string }[]) => themes.map((t) => t.themeId);
+
+  return {
+    userId,
+    level,
+    frequency,
+    eligible: eligible.map((p) => ({ id: p.id, level: p.level, themeIds: themeIds(p.themes) })),
+    history: history.map((c) => ({
+      date: c.date,
+      phraseId: c.phraseId,
+      themeIds: themeIds(c.phrase.themes),
+    })),
+  };
 }
 
 /**
- * Pick the phrase id for a given user + day, or null when no phrase matches.
- * Pure with respect to the request (takes explicit args) so it is testable.
+ * The phrases the next `days` days would get if the user stays away until
+ * then. Creates nothing: the row of a day still appears when it is opened.
  */
-export async function selectPhraseForDay(
-  userId: string,
-  level: Level,
-  contextSlugs: string[],
-  date: Date,
-): Promise<string | null> {
-  const eligible = await db.phrase.findMany({
-    where: {
-      level: { in: bandLevels(level) },
-      ...(contextSlugs.length
-        ? { lifeContexts: { some: { lifeContext: { slug: { in: contextSlugs } } } } }
-        : {}),
-    },
-    // Themes come along for the rotation below — one query, not two.
-    select: { id: true, themes: { select: { themeId: true } } },
-    orderBy: { id: "asc" }, // stable order for the deterministic pick
+export async function previewUpcoming(profile: UserProfile, days: number) {
+  const selection = await loadSelection(profile);
+  const today = dateOnlyUTC();
+  const picks = Array.from({ length: days }, (_, i) => {
+    const date = subDaysUTC(today, -(i + 1));
+    return { date, phraseId: pickPhrase(selection, date) };
   });
-  if (eligible.length === 0) return null;
 
-  // One read covers both narrowings: the repeat window and yesterday's themes.
-  const recent = await db.challenge.findMany({
-    where: { userId, date: { gte: subDaysUTC(date, REPEAT_WINDOW_DAYS), lt: date } },
-    select: { phraseId: true, date: true },
+  const phrases = await db.phrase.findMany({
+    where: { id: { in: picks.flatMap((p) => p.phraseId ?? []) } },
+    include: CHALLENGE_INCLUDE.phrase.include,
   });
-  const recentIds = new Set(recent.map((r) => r.phraseId));
-
-  const yesterdayIso = isoDate(subDaysUTC(date, 1));
-  const yesterdayPhraseId = recent.find(
-    (r) => isoDate(r.date) === yesterdayIso,
-  )?.phraseId;
-  // Yesterday's phrase may sit outside today's pool (the user can change level
-  // or contexts), so its themes are read directly rather than looked up above.
-  const yesterdayThemes = new Set(
-    yesterdayPhraseId
-      ? (
-          await db.phraseTheme.findMany({
-            where: { phraseId: yesterdayPhraseId },
-            select: { themeId: true },
-          })
-        ).map((t) => t.themeId)
-      : [],
-  );
-
-  let pool = narrow(eligible, (p) => !recentIds.has(p.id));
-  // Theme rotation: two greetings in a row reads as a catalog that has run
-  // out, even when it hasn't.
-  pool = narrow(pool, (p) => !p.themes.some((t) => yesterdayThemes.has(t.themeId)));
-
-  const index = hashToInt(`${userId}:${isoDate(date)}`) % pool.length;
-  return pool[index].id;
+  const byId = new Map(phrases.map((p) => [p.id, p]));
+  return picks.flatMap(({ date, phraseId }) => {
+    const phrase = phraseId ? byId.get(phraseId) : undefined;
+    return phrase ? [{ date, phrase }] : [];
+  });
 }
 
 export type TodayChallenge = NonNullable<
@@ -196,12 +196,7 @@ export async function getTodayChallenge(profile: UserProfile) {
   const existing = await db.challenge.findUnique({ where, include: CHALLENGE_INCLUDE });
   if (existing) return existing;
 
-  const phraseId = await selectPhraseForDay(
-    profile.id,
-    profile.level,
-    profile.contextSlugs,
-    date,
-  );
+  const phraseId = pickPhrase(await loadSelection(profile), date);
   if (!phraseId) return null;
 
   try {
