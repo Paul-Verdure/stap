@@ -29,7 +29,12 @@ export function TodayScreen() {
 
   // Data restored from disk, or left on screen overnight, may be a past day's.
   const { data } = today;
-  const current = data && (!data.challenge || data.challenge.date === isoDate(new Date()));
+  // A fresh answer is trusted whatever its date: the phone's clock may be off.
+  const current =
+    data &&
+    (!data.challenge ||
+      data.challenge.date === isoDate(new Date()) ||
+      !today.isStale);
   const { refetch } = today;
   const outdated = !!data && !current && !today.isFetching && !today.isError;
   useEffect(() => {
