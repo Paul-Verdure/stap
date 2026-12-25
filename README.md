@@ -90,6 +90,11 @@ the `eas.json` profiles: `development` (internal devices),
 - Strings come from `packages/core/messages` via `use-intl`; native-only keys
   sit under the `Native` namespace.
 - Server data goes through TanStack Query (`mobile/src/lib/queries.ts`).
+- Reminders are local notifications: `packages/core/src/reminders.ts` plans
+  them (pure, tested), `syncReminders()` in `mobile/src/lib/reminder.ts` arms
+  them.
+- Offline, today's phrase and its audio stay available
+  (`mobile/src/lib/offline.ts`); preparing and validating need the network.
 
 ## Environment variables
 
@@ -133,7 +138,8 @@ app/
     (public)/          onboarding/, login/, legal/
     ~offline/          PWA offline fallback page
   api/cron/reminders/  Daily Web Push sender (Vercel Cron)
-  api/v1/              Bearer-token JSON API for the native app (today/)
+  api/v1/              Bearer-token JSON API for the native app (today/,
+                       challenge/, onboarding/, life-contexts/)
   auth/confirm/        Sign-in link target: verifies the OTP, sets the session
   manifest.ts          Web app manifest
   sw.ts                Service worker (Serwist)
@@ -158,6 +164,8 @@ packages/core/         @stap/core, shared by web and mobile (TS sources, no buil
     challenge-config.ts  Level band, repeat window, derived pool floor (ADR 0002)
     date.ts            UTC day/week keys
     locales.ts         UI locale list (en, fr)
+    reminders.ts       Which reminders to send and when (ADR 0007)
+    week.ts            Weekly progress in the user's timezone
     localize.ts        The localized-column accessor required by ADR 0001
 prisma/
   schema.prisma        Business models (see ADR 0001 for localized columns)

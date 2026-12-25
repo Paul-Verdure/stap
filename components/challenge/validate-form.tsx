@@ -1,5 +1,6 @@
 "use client";
 
+import { MAX_STORY_LENGTH } from "@stap/core/challenge-config";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
@@ -131,7 +132,7 @@ export function ValidateForm({ recap }: { recap: ReactNode }) {
             <Textarea
               label={t("storyTitle")}
               hideLabel
-              maxLength={280}
+              maxLength={MAX_STORY_LENGTH}
               placeholder={t("storyPlaceholder")}
               value={story}
               onChange={(e) => setStory(e.target.value)}

@@ -1,3 +1,4 @@
+import { MAX_HEARD_WORDS } from "@stap/core/challenge-config";
 import { LOCALES, type Locale } from "@stap/core/locales";
 
 import {
@@ -19,8 +20,7 @@ import {
    a zod shape check in front (lib/api/http.ts), never instead.
 =========================================================================== */
 
-/** Most heard words a single validation keeps. */
-export const MAX_HEARD_WORDS = 20;
+export { MAX_HEARD_WORDS };
 
 /** Trim, drop the blanks, cap the count. */
 export function normalizeHeardWords(words: string[]): string[] {

@@ -26,6 +26,11 @@ export type ApiErrorCode =
    * written again, so an existing profile is never overwritten. 409.
    */
   | "already_onboarded"
+  /**
+   * The challenge acted on is no longer the current one (the day rolled over
+   * since the app loaded it): refetch /today. 409.
+   */
+  | "challenge_expired"
   /** The request body or query failed validation. 400. */
   | "invalid_input"
   /** Anything unexpected on the server. 500. */
@@ -43,6 +48,16 @@ export type TodayResponse = {
     reminderTime: string | null;
     /** IANA zone, e.g. "Europe/Amsterdam". */
     timezone: string | null;
+    /** Drives the reminder schedule and the weekly target (ADR 0007). */
+    frequency: Frequency;
+    /** The account preference; the OS permission is the device's own. */
+    notificationsEnabled: boolean;
+  };
+  /** Progress towards the weekly target. Weeks start on Monday, local time. */
+  week: {
+    /** Challenges validated (DONE) since Monday, whatever the feeling. */
+    done: number;
+    target: number;
   };
   /** Null when the catalog has nothing to serve (should not happen in prod). */
   challenge: {
@@ -69,6 +84,44 @@ export type TodayPhrase = {
   audioUrl: string | null;
   /** The likely answer from the other person, when the catalog has one. */
   reply: { nl: string; meaning: string | null; audioUrl: string | null } | null;
+};
+
+/** How an attempt felt. MISSED still counts as a step. Mirrors `Feeling`. */
+export type Feeling = "AT_EASE" | "HESITANT" | "MISSED";
+
+/**
+ * POST /api/v1/challenge/prepare and /challenge/no-chance. Both, like
+ * /challenge/validate, answer with the refreshed TodayResponse. A challenge
+ * already past the requested state is left as it is.
+ */
+export type ChallengeRequest = {
+  /** The challenge on screen; 409 `challenge_expired` once it is not today's. */
+  challengeId: string;
+};
+
+/** POST /api/v1/challenge/validate. */
+export type ValidateChallengeRequest = ChallengeRequest & {
+  feeling: Feeling;
+  /** Optional, up to MAX_STORY_LENGTH; empty for none. */
+  story: string;
+  /** Up to MAX_HEARD_WORDS. */
+  heardWords: string[];
+};
+
+/**
+ * GET /api/v1/challenge/upcoming — the phrase each coming day gets if the user
+ * does not open Stap before it, for the text of the scheduled reminders.
+ * Nothing is reserved: opening the app, or changing level or contexts, can
+ * change the days after, so the app reads it again each time it reschedules.
+ */
+export type UpcomingResponse = {
+  days: {
+    /** "YYYY-MM-DD", the UTC day key. */
+    date: string;
+    nl: string;
+    /** Name of the user's life context the phrase belongs to, if any. */
+    context: string | null;
+  }[];
 };
 
 /**

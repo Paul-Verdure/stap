@@ -1,81 +1,59 @@
+import type { TodayResponse } from "@stap/core/api-types";
 import { useEffect, useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { AppState, Linking, StyleSheet } from "react-native";
 import { useTranslations } from "use-intl";
 
-import {
-  cancelReminder,
-  ensurePermission,
-  getScheduledReminder,
-  scheduleDailyReminder,
-  scheduleTestReminder,
-  type ScheduledReminder,
-} from "@/lib/reminder";
+import { ensurePermission, hasPermission, syncReminders } from "@/lib/reminder";
 import { Body, Card, Cta, ErrorText, Eyebrow, colors } from "@/ui";
 
 /**
- * The reminder, armed in one tap from the home screen: the gap the PWA could
- * not close (5 of 6 users picked a slot, none ever switched push on).
- * Prototype behavior kept as is; the reminders session reworks it.
+ * Offers to allow notifications when the account wants reminders but this
+ * phone does not permit them yet (someone who signed up on the web, or on
+ * another phone). Nothing to show otherwise: settings live in the profile.
  */
-export function ReminderCard({ slot }: { slot: string }) {
-  const t = useTranslations();
-  const [scheduled, setScheduled] = useState<ScheduledReminder | null>(null);
+export function ReminderCard({ user }: { user: TodayResponse["user"] }) {
+  const t = useTranslations("Native.reminder");
+  const [allowed, setAllowed] = useState(true);
   const [denied, setDenied] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const wanted = user.notificationsEnabled && (user.frequency === "OWN_PACE" || !!user.reminderTime);
 
+  // Checked again on return: the user may come back from Settings.
   useEffect(() => {
-    void getScheduledReminder().then(setScheduled);
+    const check = () => void hasPermission().then(setAllowed);
+    check();
+    const sub = AppState.addEventListener("change", (state) => {
+      if (state === "active") check();
+    });
+    return () => sub.remove();
   }, []);
 
-  const content = { title: t("Push.reminderTitle"), body: t("Push.reminderBody") };
+  if (!wanted || allowed) return null;
 
   async function enable() {
-    setBusy(true);
     const ok = await ensurePermission();
+    setAllowed(ok);
     setDenied(!ok);
-    if (ok) {
-      await scheduleDailyReminder(slot, content);
-      setScheduled({ time: slot, weekly: false });
-    }
-    setBusy(false);
-  }
-
-  async function disable() {
-    await cancelReminder();
-    setScheduled(null);
-  }
-
-  async function test() {
-    if (await ensurePermission()) await scheduleTestReminder(10, content);
-    else setDenied(true);
+    if (ok) await syncReminders();
   }
 
   return (
-    <Card style={scheduled ? undefined : styles.off}>
-      <Eyebrow>{t("Native.reminder.title")}</Eyebrow>
-      <Body>
-        {scheduled ? t("Native.reminder.on", {
-              time: scheduled.time,
-              days: scheduled.weekly ? "weekly" : "daily",
-            }) : t("Native.reminder.off")}
-      </Body>
-      {denied && <ErrorText>{t("Native.reminder.denied")}</ErrorText>}
-      {scheduled ? (
-        <View style={styles.row}>
-          <View style={styles.flex}>
-            <Cta label={t("Native.reminder.test")} variant="ink" onPress={test} />
-          </View>
-          <Cta label={t("Native.reminder.disable")} variant="ghost" onPress={disable} />
-        </View>
+    <Card style={styles.card}>
+      <Eyebrow>{t("title")}</Eyebrow>
+      <Body>{user.reminderTime ? t("off") : t("offWeekly")}</Body>
+      {denied ? (
+        <>
+          <ErrorText>{t("denied")}</ErrorText>
+          <Cta label={t("openSettings")} variant="ink" onPress={() => void Linking.openSettings()} />
+        </>
       ) : (
-        <Cta label={t("Native.reminder.enable", { time: slot })} onPress={enable} loading={busy} />
+        <Cta
+          label={user.reminderTime ? t("enable", { time: user.reminderTime }) : t("enableWeekly")}
+          variant="ink"
+          onPress={() => void enable()}
+        />
       )}
     </Card>
   );
 }
 
-const styles = StyleSheet.create({
-  off: { borderColor: colors.accent, borderWidth: 2 },
-  row: { flexDirection: "row", gap: 8 },
-  flex: { flex: 1 },
-});
+const styles = StyleSheet.create({ card: { borderColor: colors.accent, borderWidth: 2 } });

@@ -647,12 +647,12 @@
     "listen": "Listen",
     "reminder": {
       "title": "Reminder",
-      "on": "{days, select, weekly {On — Monday, Wednesday and Friday at {time}.} other {On — every day at {time}.}}",
       "off": "Off. Stap can nudge you at the time you chose.",
+      "offWeekly": "Off. Stap can nudge you once a week.",
       "enable": "Remind me at {time}",
-      "disable": "Turn off",
-      "test": "Test it in 10 seconds",
-      "denied": "Notifications are blocked. Allow them in Settings."
+      "enableWeekly": "Nudge me",
+      "denied": "Notifications are blocked. Allow them in Settings.",
+      "openSettings": "Open Settings"
     },
     "profile": {
       "placeholder": "Your settings will live here soon."
@@ -673,6 +673,44 @@
       "finish": "Let's start",
       "signedInAs": "Signed in as {email}",
       "reminderTitle": "Reminder time"
+    },
+    "today": {
+      "noChanceTitle": "No chance today",
+      "noChanceBody": "It happens. A fresh step will be waiting tomorrow.",
+      "noChanceUndo": "Actually, I said it",
+      "offline": "Offline: you can still read and hear your phrase.",
+      "offlineEmpty": "No internet connection. Reconnect to see today's phrase.",
+      "week": "Steps this week: {done} of {target}",
+      "weekReached": "Weekly target reached ({done} of {target})"
+    },
+    "challenge": {
+      "offlineAction": "You're offline: nothing is saved yet. Stay on this screen and try again once connected.",
+      "expired": "A new day has started: this is no longer today's challenge. Go back home to see the new one.",
+      "error": "Something went wrong. Please try again."
+    },
+    "notifications": {
+      "noPhrase": "A Dutch phrase is waiting, to say to someone.",
+      "where": "Where: {context}",
+      "daily": {
+        "title": "Your step today",
+        "body": "Say it to someone today: “{nl}”"
+      },
+      "prepared": {
+        "title": "Now's the moment",
+        "body": "Your phrase is ready. All that's left is to say it: “{nl}”"
+      },
+      "followUp": {
+        "title": "No chance yet?",
+        "body": "There's still time tonight for “{nl}”"
+      },
+      "comeback": {
+        "title": "Ease back in?",
+        "body": "A phrase to pick it up again: “{nl}”"
+      },
+      "weekly": {
+        "title": "One step this week?",
+        "body": "A phrase to say to someone: “{nl}”"
+      }
     }
   }
 }

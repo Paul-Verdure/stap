@@ -5,10 +5,11 @@ import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import { isApiError } from "@/lib/api";
 import { AuthProvider, useSession } from "@/lib/auth";
+import { useDailySync } from "@/lib/daily-sync";
 import { I18nProvider } from "@/lib/i18n";
 import { OnboardingProvider, useOnboarding } from "@/lib/onboarding";
 import { todayQuery } from "@/lib/queries";
@@ -54,10 +55,23 @@ function AuthGate() {
   const { finishing, hydrated } = useOnboarding();
   // Shares the Today screen's cache entry: no extra request.
   const today = useQuery({ ...todayQuery(), enabled: !!session });
-  const needsOnboarding = !!session && isApiError(today.error, "not_onboarded");
+  // The last settled answer. An errored query goes back to "pending" on each
+  // refetch: gating on that would unmount the whole tree, whose remount
+  // refetches again, forever (a blank app whenever the API is unreachable).
+  const [answer, setAnswer] = useState<"app" | "onboarding" | null>(null);
+  const latest = !session
+    ? null
+    : today.isPending
+      ? answer
+      : isApiError(today.error, "not_onboarded")
+        ? "onboarding"
+        : "app";
+  if (latest !== answer) setAnswer(latest);
+  const needsOnboarding = latest === "onboarding";
+  useDailySync(!!session && !needsOnboarding && !finishing);
   // On a cold start with a stored session, wait for /today's answer so the
   // first screen is the right one (tabs or onboarding).
-  const checking = !!session && !finishing && today.isPending;
+  const checking = !!session && !finishing && latest === null;
   const ready = fontsLoaded && !loading && hydrated && !checking;
 
   useEffect(() => {
@@ -72,6 +86,8 @@ function AuthGate() {
     >
       <Stack.Protected guard={!!session && !needsOnboarding && !finishing}>
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="prepare" />
+        <Stack.Screen name="validate" />
       </Stack.Protected>
       <Stack.Protected guard={!session && !finishing}>
         <Stack.Screen name="(auth)" />

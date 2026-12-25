@@ -1,5 +1,7 @@
 import type { ApiErrorBody, ApiErrorCode } from "@stap/core/api-types";
 
+import { isAuthRetryableFetchError } from "@supabase/supabase-js";
+
 import { supabase } from "./supabase";
 
 /* ===========================================================================
@@ -18,6 +20,7 @@ const SERVER_CODES: readonly ApiErrorCode[] = [
   "unauthorized",
   "not_onboarded",
   "already_onboarded",
+  "challenge_expired",
   "invalid_input",
   "internal_error",
 ];
@@ -44,6 +47,29 @@ function codeFromBody(body: unknown, status: number): ApiErrorCode {
   return status === 401 ? "unauthorized" : "internal_error";
 }
 
+/** How long a token refresh may hold a request before it counts as offline. */
+const TOKEN_TIMEOUT_MS = 8_000;
+
+/**
+ * The current access token. Failing to refresh it for want of a network is a
+ * `network_error`, not a lost session: `unauthorized` would sign the user out.
+ */
+async function accessToken(): Promise<string> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new ApiError("network_error", 0)), TOKEN_TIMEOUT_MS);
+  });
+  try {
+    const { data, error } = await Promise.race([supabase.auth.getSession(), timeout]);
+    if (data.session) return data.session.access_token;
+    throw isAuthRetryableFetchError(error)
+      ? new ApiError("network_error", 0)
+      : new ApiError("unauthorized", 401);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /**
  * Call an /api/v1 endpoint. `auth: false` is only for the public ones (the
  * onboarding catalog), which the app reads before an account exists.
@@ -53,12 +79,7 @@ export async function apiFetch<T>(
   init: RequestInit = {},
   { auth = true }: { auth?: boolean } = {},
 ): Promise<T> {
-  let token: string | undefined;
-  if (auth) {
-    const { data } = await supabase.auth.getSession();
-    token = data.session?.access_token;
-    if (!token) throw new ApiError("unauthorized", 401);
-  }
+  const token = auth ? await accessToken() : undefined;
 
   let res: Response;
   try {

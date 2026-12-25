@@ -22,6 +22,7 @@ const STATUS: Record<ApiErrorCode, number> = {
   invalid_input: 400,
   not_onboarded: 409,
   already_onboarded: 409,
+  challenge_expired: 409,
   internal_error: 500,
 };
 

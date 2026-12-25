@@ -1,3 +1,4 @@
+import type { Feeling } from "@stap/core/api-types";
 import { dateOnlyUTC } from "@stap/core/date";
 
 import { countSteps, type RhythmDay } from "@/components/ui/rhythm";
@@ -14,7 +15,7 @@ import { normalizeHeardWords, normalizeStory } from "@/lib/services/rules";
    /api/v1 route via the bearer token.
 =========================================================================== */
 
-export type Feeling = "AT_EASE" | "HESITANT" | "MISSED";
+export type { Feeling };
 
 export type ValidationInput = {
   feeling: Feeling;
@@ -25,6 +26,22 @@ export type ValidationInput = {
 export type SaveValidationResult =
   | { status: "ok"; rhythm: RhythmDay[]; steps: number }
   | { status: "error" };
+
+/**
+ * Whether `challengeId` is the user's challenge for the current day. The
+ * transitions below always act on today's row; a client that kept an older one
+ * on screen asks first, so it never changes a phrase the user has not seen.
+ */
+export async function isTodaysChallenge(
+  userId: string,
+  challengeId: string,
+): Promise<boolean> {
+  const challenge = await db.challenge.findUnique({
+    where: { userId_date: { userId, date: dateOnlyUTC() } },
+    select: { id: true },
+  });
+  return challenge?.id === challengeId;
+}
 
 // Commit to the daily challenge: PENDING -> PREPARED, stamping preparedAt.
 // updateMany (scoped to the user + PENDING) is a safe no-op if the challenge

@@ -10,6 +10,15 @@
    away from the rule they are supposed to protect.
 =========================================================================== */
 
+/** Longest story a validation accepts. */
+export const MAX_STORY_LENGTH = 280;
+
+/** Most heard words a single validation keeps. */
+export const MAX_HEARD_WORDS = 20;
+
+/** Longest heard word (or short expression) accepted. */
+export const MAX_HEARD_WORD_LENGTH = 64;
+
 /** Difficulty ladder, ascending. Mirrors the `Level` enum in the schema. */
 export const LEVELS = ["A0", "A1", "A2", "B1", "B2"] as const;
 export type Level = (typeof LEVELS)[number];

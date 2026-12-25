@@ -9,14 +9,14 @@ type TextFieldProps = Omit<TextInputProps, "style" | "placeholderTextColor"> & {
   code?: boolean;
 };
 
-/** Single-line input with the structural border. */
+/** Text input with the structural border; `multiline` makes it a small area. */
 export function TextField({ label, code, placeholder, ...props }: TextFieldProps) {
   return (
     <TextInput
       accessibilityLabel={label}
       placeholder={placeholder ?? label}
       placeholderTextColor={colors.muted}
-      style={[styles.input, code && styles.code]}
+      style={[styles.input, code && styles.code, props.multiline && styles.multiline]}
       {...props}
     />
   );
@@ -35,5 +35,6 @@ const styles = StyleSheet.create({
     fontSize: 17,
     color: colors.foreground,
   },
+  multiline: { minHeight: 112, paddingTop: 14, paddingBottom: 14, textAlignVertical: "top" },
   code: { letterSpacing: 6, fontFamily: fonts.bodySemi, fontSize: 22 },
 });

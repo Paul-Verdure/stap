@@ -1,12 +1,12 @@
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@stap/core/locales";
-import en from "@stap/core/messages/en.json";
-import fr from "@stap/core/messages/fr.json";
+import type en from "@stap/core/messages/en.json";
 import { useQuery } from "@tanstack/react-query";
 import { getCalendars, getLocales } from "expo-localization";
 import type { ReactNode } from "react";
 import { IntlProvider } from "use-intl";
 
 import { useSession } from "./auth";
+import { MESSAGES } from "./messages";
 import { useOnboarding } from "./onboarding";
 import { todayQuery } from "./queries";
 
@@ -19,8 +19,6 @@ import { todayQuery } from "./queries";
    /api/v1/today as `user.locale`); before that, the language picked on the
    onboarding's first screen, else the device language, else English.
 =========================================================================== */
-
-const MESSAGES = { en, fr } satisfies Record<Locale, typeof en>;
 
 declare module "use-intl" {
   interface AppConfig {

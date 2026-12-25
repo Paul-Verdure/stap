@@ -1,4 +1,8 @@
+import { isCadenceDue } from "@stap/core/reminders";
+
 import type { Frequency } from "@/lib/onboarding";
+
+export { isCadenceDue };
 
 /* ===========================================================================
    When is a reminder due? — the pure half of the daily-reminder sender.
@@ -20,9 +24,6 @@ import type { Frequency } from "@/lib/onboarding";
 /** How long after its slot a reminder may still go out. */
 export const CATCH_UP_MINUTES = 180;
 
-/** ISO weekdays a THREE_PER_WEEK user is reminded on: Mon / Wed / Fri. */
-const THREE_PER_WEEK_DAYS = [1, 3, 5];
-
 /** Minutes since local midnight for an "HH:mm" slot, or null if malformed. */
 export function slotMinutes(slot: string): number | null {
   const match = /^(\d{2}):(\d{2})$/.exec(slot);
@@ -31,17 +32,6 @@ export function slotMinutes(slot: string): number | null {
   const minutes = Number(match[2]);
   if (hours > 23 || minutes > 59) return null;
   return hours * 60 + minutes;
-}
-
-/**
- * Does this cadence owe a reminder on this ISO weekday (1 = Monday)?
- * OWN_PACE never does — it has no rhythm to be behind on.
- */
-export function isCadenceDue(frequency: Frequency, isoWeekday: number): boolean {
-  if (frequency === "DAILY") return true;
-  if (frequency === "THREE_PER_WEEK")
-    return THREE_PER_WEEK_DAYS.includes(isoWeekday);
-  return false;
 }
 
 /**
