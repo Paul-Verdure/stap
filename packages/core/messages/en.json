@@ -662,7 +662,7 @@
         "title": "Reminders",
         "label": "Notifications",
         "on": "{days, select, weekly {Monday, Wednesday and Friday at {time}.} other {Every day at {time}.}}",
-        "noTime": "No daily reminder set. Pick a time under Challenge rhythm.",
+        "noTime": "No daily reminder. For one, choose a rhythm with a reminder time under Challenge rhythm.",
         "off": "Off. Saying the phrase to someone is easier when Stap reminds you.",
         "denied": "Your phone blocks notifications from Stap, so no reminder can reach you. Allow them in Settings, then come back here.",
         "openSettings": "Open Settings",

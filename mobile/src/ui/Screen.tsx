@@ -37,6 +37,8 @@ export function Screen({
   const body = scroll ? (
     <ScrollView
       contentContainerStyle={styles.content}
+      // Inside the tab bar, lets the last lines scroll clear of it.
+      contentInsetAdjustmentBehavior="automatic"
       keyboardShouldPersistTaps="handled"
       refreshControl={refreshControl}
     >

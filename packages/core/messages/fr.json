@@ -662,7 +662,7 @@
         "title": "Rappels",
         "label": "Notifications",
         "on": "{days, select, weekly {Lundi, mercredi et vendredi à {time}.} other {Tous les jours à {time}.}}",
-        "noTime": "Pas de rappel quotidien. Choisis une heure dans Rythme des défis.",
+        "noTime": "Pas de rappel quotidien. Pour en avoir un, choisis un rythme et une heure dans Rythme des défis.",
         "off": "Désactivées. C'est plus facile de dire la phrase à quelqu'un quand Stap te le rappelle.",
         "denied": "Ton téléphone bloque les notifications de Stap : aucun rappel ne peut t'arriver. Autorise-les dans Réglages, puis reviens ici.",
         "openSettings": "Ouvrir Réglages",
