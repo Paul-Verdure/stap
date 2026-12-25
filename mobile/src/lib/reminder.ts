@@ -119,7 +119,14 @@ export function syncReminders({ refresh = false }: { refresh?: boolean } = {}): 
   });
 }
 
-/** Cancel everything (sign-out). */
+/**
+ * Sign-out: drop every reminder, scheduled or already shown. Queued behind any
+ * running sync, which therefore cannot re-arm after it; later ones find no
+ * cached /today and schedule nothing.
+ */
 export function cancelReminders(): Promise<void> {
-  return enqueue(() => Notifications.cancelAllScheduledNotificationsAsync());
+  return enqueue(async () => {
+    await Notifications.cancelAllScheduledNotificationsAsync();
+    await Notifications.dismissAllNotificationsAsync();
+  });
 }
