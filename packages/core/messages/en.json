@@ -646,8 +646,8 @@
     "where": "Where: {context}",
     "listen": "Listen",
     "reminder": {
-      "title": "Daily reminder",
-      "on": "On — every day at {time}.",
+      "title": "Reminder",
+      "on": "{days, select, weekly {On — Monday, Wednesday and Friday at {time}.} other {On — every day at {time}.}}",
       "off": "Off. Stap can nudge you at the time you chose.",
       "enable": "Remind me at {time}",
       "disable": "Turn off",
@@ -671,7 +671,8 @@
       "remindersNone": "No daily reminder for now. You can turn one on from your profile whenever you like.",
       "finishWithReminder": "Remind me and start",
       "finish": "Let's start",
-      "signedInAs": "Signed in as {email}"
+      "signedInAs": "Signed in as {email}",
+      "reminderTitle": "Reminder time"
     }
   }
 }

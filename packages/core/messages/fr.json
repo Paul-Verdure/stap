@@ -646,8 +646,8 @@
     "where": "Où : {context}",
     "listen": "Écouter",
     "reminder": {
-      "title": "Rappel quotidien",
-      "on": "Activé — tous les jours à {time}.",
+      "title": "Rappel",
+      "on": "{days, select, weekly {Activé — lundi, mercredi et vendredi à {time}.} other {Activé — tous les jours à {time}.}}",
       "off": "Désactivé. Stap peut te le rappeler à l'heure choisie.",
       "enable": "Me rappeler à {time}",
       "disable": "Désactiver",
@@ -671,7 +671,8 @@
       "remindersNone": "Pas de rappel quotidien pour l'instant. Tu pourras en activer un depuis ton profil quand tu voudras.",
       "finishWithReminder": "Me le rappeler et commencer",
       "finish": "C'est parti",
-      "signedInAs": "Connecté avec {email}"
+      "signedInAs": "Connecté avec {email}",
+      "reminderTitle": "Heure du rappel"
     }
   }
 }

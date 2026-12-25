@@ -25,6 +25,8 @@ export function TextField({ label, code, placeholder, ...props }: TextFieldProps
 const styles = StyleSheet.create({
   input: {
     ...structural,
+    // Explicit, so an input iOS recycles from a code field drops its spacing.
+    letterSpacing: 0,
     backgroundColor: colors.surface,
     borderRadius: radius.md,
     minHeight: 52,

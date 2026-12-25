@@ -139,7 +139,7 @@ export function FrequencyReminderSelect({
 
       {frequency !== null && !ownPace && (
         <View style={styles.list}>
-          <Eyebrow>{t("Onboarding.reminderTitle")}</Eyebrow>
+          <Eyebrow>{t("Native.onboarding.reminderTitle")}</Eyebrow>
           <View accessibilityRole="radiogroup" style={styles.wrap}>
             {REMINDER_SLOTS.map((slot) => (
               <Chip
