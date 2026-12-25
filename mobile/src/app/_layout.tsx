@@ -9,6 +9,7 @@ import { useEffect } from "react";
 
 import { isApiError } from "@/lib/api";
 import { AuthProvider, useSession } from "@/lib/auth";
+import { useDailySync } from "@/lib/daily-sync";
 import { I18nProvider } from "@/lib/i18n";
 import { OnboardingProvider, useOnboarding } from "@/lib/onboarding";
 import { todayQuery } from "@/lib/queries";
@@ -55,6 +56,7 @@ function AuthGate() {
   // Shares the Today screen's cache entry: no extra request.
   const today = useQuery({ ...todayQuery(), enabled: !!session });
   const needsOnboarding = !!session && isApiError(today.error, "not_onboarded");
+  useDailySync(!!session && !needsOnboarding && !finishing);
   // On a cold start with a stored session, wait for /today's answer so the
   // first screen is the right one (tabs or onboarding).
   const checking = !!session && !finishing && today.isPending;
@@ -72,6 +74,8 @@ function AuthGate() {
     >
       <Stack.Protected guard={!!session && !needsOnboarding && !finishing}>
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="prepare" />
+        <Stack.Screen name="validate" />
       </Stack.Protected>
       <Stack.Protected guard={!session && !finishing}>
         <Stack.Screen name="(auth)" />

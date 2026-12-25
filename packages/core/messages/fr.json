@@ -647,12 +647,12 @@
     "listen": "Écouter",
     "reminder": {
       "title": "Rappel",
-      "on": "{days, select, weekly {Activé — lundi, mercredi et vendredi à {time}.} other {Activé — tous les jours à {time}.}}",
       "off": "Désactivé. Stap peut te le rappeler à l'heure choisie.",
+      "offWeekly": "Désactivé. Stap peut te faire signe une fois par semaine.",
       "enable": "Me rappeler à {time}",
-      "disable": "Désactiver",
-      "test": "Tester dans 10 secondes",
-      "denied": "Les notifications sont bloquées. Autorise-les dans Réglages."
+      "enableWeekly": "Me faire signe",
+      "denied": "Les notifications sont bloquées. Autorise-les dans Réglages.",
+      "openSettings": "Ouvrir les Réglages"
     },
     "profile": {
       "placeholder": "Tes réglages arriveront ici bientôt."
@@ -673,6 +673,44 @@
       "finish": "C'est parti",
       "signedInAs": "Connecté avec {email}",
       "reminderTitle": "Heure du rappel"
+    },
+    "today": {
+      "noChanceTitle": "Pas d'occasion aujourd'hui",
+      "noChanceBody": "Ça arrive. Un nouveau pas t'attendra demain.",
+      "noChanceUndo": "Finalement, je l'ai dite",
+      "offline": "Hors ligne : tu peux relire ta phrase et l'écouter.",
+      "offlineEmpty": "Pas de connexion internet. Reconnecte-toi pour voir ta phrase du jour.",
+      "week": "{done} sur {target} {target, plural, one {pas} other {pas}} cette semaine",
+      "weekReached": "Objectif de la semaine atteint : {done, plural, one {# pas} other {# pas}}"
+    },
+    "challenge": {
+      "offlineAction": "Tu es hors ligne : rien n'est enregistré pour l'instant. Reste sur cet écran et réessaie une fois connecté.",
+      "expired": "Un nouveau jour a commencé : ce défi n'est plus celui d'aujourd'hui. Reviens à l'accueil pour voir le nouveau.",
+      "error": "Une erreur s'est produite. Réessaie."
+    },
+    "notifications": {
+      "noPhrase": "Une phrase en néerlandais t'attend, à dire à quelqu'un.",
+      "where": "Où : {context}",
+      "daily": {
+        "title": "Ton pas du jour",
+        "body": "À dire à quelqu'un aujourd'hui : « {nl} »"
+      },
+      "prepared": {
+        "title": "C'est le moment",
+        "body": "Ta phrase est prête. Il ne reste qu'à la dire : « {nl} »"
+      },
+      "followUp": {
+        "title": "Pas encore eu l'occasion ?",
+        "body": "« {nl} » peut encore se placer ce soir."
+      },
+      "comeback": {
+        "title": "On reprend en douceur ?",
+        "body": "Une phrase pour t'y remettre : « {nl} »"
+      },
+      "weekly": {
+        "title": "Un pas cette semaine ?",
+        "body": "Une phrase à dire à quelqu'un : « {nl} »"
+      }
     }
   }
 }

@@ -12,7 +12,7 @@ import { signOut, useSession } from "@/lib/auth";
 import { deviceLocale } from "@/lib/i18n";
 import { LAST_STEP, useOnboarding } from "@/lib/onboarding";
 import { lifeContextsQuery, todayQuery } from "@/lib/queries";
-import { ensurePermission, hasPermission, scheduleReminder } from "@/lib/reminder";
+import { ensurePermission, hasPermission } from "@/lib/reminder";
 import { supabase } from "@/lib/supabase";
 import {
   Body,
@@ -85,7 +85,7 @@ export function OnboardingScreen() {
 
   const wantsReminder = draft.frequency !== null && draft.frequency !== "OWN_PACE" && !!draft.reminderTime;
 
-  /** Write the answers for the now signed-in user, arm the reminder, enter the app. */
+  /** Write the answers for the now signed-in user, then enter the app, which arms the reminders. */
   async function finalize() {
     setPhase("finalizing");
     const { level, frequency } = draft;
@@ -115,14 +115,6 @@ export function OnboardingScreen() {
       if (isApiError(error, "already_onboarded")) return enterApp();
       setPhase("error");
       return;
-    }
-    if (notificationsEnabled && body.reminderTime) {
-      // A failed schedule must not undo a created account: Today's reminder
-      // card offers to arm it again.
-      await scheduleReminder(frequency, body.reminderTime, {
-        title: t("Push.reminderTitle"),
-        body: t("Push.reminderBody"),
-      }).catch(() => undefined);
     }
     await enterApp();
   }
